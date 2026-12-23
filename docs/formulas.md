@@ -20,6 +20,10 @@ Fórmulas usadas no [relatório](../README.md). As demonstrações estão em [`p
 - [4ª Parte - Modelos ARIMA ou SARIMA](#4ª-parte---modelos-arima-ou-sarima)
   - [Ponto 11. Modelo ARIMA ou SARIMA](#ponto-11-modelo-arima-ou-sarima)
   - [Ponto 12. Validação cruzada](#ponto-12-validação-cruzada)
+- [5ª Parte - Previsão utilizando modelos de regressão dinâmica](#5ª-parte---previsão-utilizando-modelos-de-regressão-dinâmica)
+  - [Ponto 13. Modelo de regressão dinâmica](#ponto-13-modelo-de-regressão-dinâmica)
+  - [Ponto 14. Equação do modelo](#ponto-14-equação-do-modelo)
+  - [Ponto 15. Modelo recomendado](#ponto-15-modelo-recomendado)
 
 ## 1ª Parte - Pré-processamento dos dados
 
@@ -200,3 +204,17 @@ $F_t = 1$ num feriado em dia útil e 0 nos outros dias.
 ### Ponto 12. Validação cruzada
 
 Este ponto usa as métricas de erro (ponto 8).
+
+## 5ª Parte - Previsão utilizando modelos de regressão dinâmica
+
+### Ponto 13. Modelo de regressão dinâmica
+
+_Por resolver._
+
+### Ponto 14. Equação do modelo
+
+_Por resolver._
+
+### Ponto 15. Modelo recomendado
+
+_Por resolver._

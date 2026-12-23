@@ -28,6 +28,7 @@
   - [1. Caso seja necessário efetue transformações/correções nos dados…](#1-caso-seja-necessário-efetue-transformaçõescorreções-nos-dados-iniciais)
   - [2. Verifique se existem dados omissos e, em caso afirmativo,…](#2-verifique-se-existem-dados-omissos-e-em-caso-afirmativo-preencha-os-valores-em-falta)
 - [TP2 · 2ª Parte - Análise e caracterização da série alvo](#tp2--2ª-parte---análise-e-caracterização-da-série-alvo)
+  - [3. Efetue uma análise descritiva dos dados, comentado todos…](#3-efetue-uma-análise-descritiva-dos-dados-comentado-todos-os-valores-e-gráficos-apresentados-indique-e-caracterize-a-presença-de-outliers-nos-dados)
   - [4. Obtenha o cronograma e o correlograma da série e a partir…](#4-obtenha-o-cronograma-e-o-correlograma-da-série-e-a-partir-destes-gráficos-caracterize-justificando-a-série-no-que-diz-respeito-à-tendência-sazonalidade-e-variância)
   - [5. A série é estacionária? Justifique.](#5-a-série-é-estacionária-justifique)
   - [6. Apresente os resultados dos métodos de decomposição clássica e…](#6-apresente-os-resultados-dos-métodos-de-decomposição-clássica-e-stl-comente-os-resultados-obtidos)
@@ -40,6 +41,10 @@
   - [11. Utilize um modelo ARIMA ou SARIMA para obter previsões para o…](#11-utilize-um-modelo-arima-ou-sarima-para-obter-previsões-para-o-conjunto-de-teste-explique-detalhadamente-a-escolha-do-modelo-utilizado)
   - [12. Utilizando validação cruzada compare os métodos de previsão…](#12-utilizando-validação-cruzada-compare-os-métodos-de-previsão-selecionado-em-10-e-em-11)
 - [TP1 · Resumo e diferenças face ao TP2](#tp1--resumo-e-diferenças-face-ao-tp2)
+- [TP3 · 5ª Parte - Previsão utilizando modelos de regressão dinâmica](#tp3--5ª-parte---previsão-utilizando-modelos-de-regressão-dinâmica)
+  - [13. Utilizando um modelo de regressão dinâmica obtenha um…](#13-utilizando-um-modelo-de-regressão-dinâmica-obtenha-um-modelo-para-prever-ex-post-o-número-de-admissões-utilize-como-possíveis-variáveis-explicativas-as-restantes-variáveis-da-base-de-dados)
+  - [14. Apresente a equação do modelo selecionado em 13.](#14-apresente-a-equação-do-modelo-selecionado-em-13)
+  - [15. Como conclusão deste trabalho, apresente,…](#15-como-conclusão-deste-trabalho-apresente-fundamentadamente-o-modelo-que-recomenda-seja-utilizado-para-prever-o-número-de-admissões-para-10-dias-pode-ainda-apresentar-ideias-ou-sugestões-para-melhorar-as-previsões-obtidas)
 - [Conclusão](#conclusão)
 - [Referências](#referências)
 
@@ -174,6 +179,8 @@ Os únicos valores omissos são, por isso, os 13 pares PM10/PM2.5 que a Q1 marco
 📊 Valores: [tabela 5](docs/informacoes_tecnicas.md#tabela-5)
 
 ## TP2 · 2ª Parte - Análise e caracterização da série alvo
+
+### 3. Efetue uma análise descritiva dos dados, comentado todos os valores e gráficos apresentados. Indique e caracterize a presença de outliers nos dados.
 
 ### 3.1 Efetue uma análise descritiva dos dados, comentado todos os valores e gráficos apresentados.
 
@@ -940,6 +947,22 @@ A ACF no *lag* 7 é calculada e impressa no código seguinte, permitindo verific
 **Conclusão.** Entre os métodos comparados nos pontos 8 e 9, o Holt-Winters aditivo apresenta o menor erro, embora seja praticamente equivalente à variante mais simples (A,N,A). Os diagnósticos dos resíduos mostram, contudo, que o modelo não elimina toda a dependência temporal nem garante normalidade. Modelos com componentes adicionais, como ARIMA/SARIMA, poderiam ser estudados numa análise posterior. O conjunto de teste tem apenas dez dias e inclui o Natal e o fim de ano; por isso, a avaliação deve ser interpretada tendo em conta esse horizonte curto.
 
 </details>
+
+## TP3 · 5ª Parte - Previsão utilizando modelos de regressão dinâmica
+
+O objetivo é obter um modelo que permita obter melhores previsões do que o modelo já obtido anteriormente na segunda e na terceira parte do trabalho. Deve continuar a considerar a divisão dos dados realizada na 3ª parte.
+
+### 13. Utilizando um modelo de regressão dinâmica obtenha um modelo para prever ex-post o número de admissões. Utilize como possíveis variáveis explicativas as restantes variáveis da base de dados.
+
+_Por resolver._
+
+### 14. Apresente a equação do modelo selecionado em 13.
+
+_Por resolver._
+
+### 15. Como conclusão deste trabalho, apresente, fundamentadamente, o modelo que recomenda seja utilizado para prever o número de admissões para 10 dias. Pode ainda apresentar ideias ou sugestões para melhorar as previsões obtidas.
+
+_Por resolver._
 
 ## Conclusão
 

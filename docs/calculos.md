@@ -20,6 +20,10 @@ Contas com os dados que dão os resultados do [relatório](../README.md). Fórmu
 - [4ª Parte - Modelos ARIMA ou SARIMA](#4ª-parte---modelos-arima-ou-sarima)
   - [Ponto 11. Modelo ARIMA ou SARIMA](#ponto-11-modelo-arima-ou-sarima)
   - [Ponto 12. Validação cruzada](#ponto-12-validação-cruzada)
+- [5ª Parte - Previsão utilizando modelos de regressão dinâmica](#5ª-parte---previsão-utilizando-modelos-de-regressão-dinâmica)
+  - [Ponto 13. Modelo de regressão dinâmica](#ponto-13-modelo-de-regressão-dinâmica)
+  - [Ponto 14. Equação do modelo](#ponto-14-equação-do-modelo)
+  - [Ponto 15. Modelo recomendado](#ponto-15-modelo-recomendado)
 
 ## 1ª Parte - Pré-processamento dos dados
 
@@ -238,3 +242,17 @@ As origens vão de 04/01/2012 a 07/12/2016 em passos de 7 dias: 258 origens, cad
 ```
 
 O teste de Wilcoxon emparelhado não distingue os dois primeiros (valor-p 0,383) e distingue o modelo com feriado (valor-p 7 × 10⁻¹²). As origens partilham dados de treino e as janelas sobrepõem-se, por isso estes valores-p são aproximados.
+
+## 5ª Parte - Previsão utilizando modelos de regressão dinâmica
+
+### Ponto 13. Modelo de regressão dinâmica
+
+_Por resolver._
+
+### Ponto 14. Equação do modelo
+
+_Por resolver._
+
+### Ponto 15. Modelo recomendado
+
+_Por resolver._

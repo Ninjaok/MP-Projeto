@@ -182,7 +182,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | wind_dir_10m_mean | 0 | 0 | 0 |
 | Hospital Admission | 0 | 0 | 0 |
 
-### TP2 · Ponto 8
+### TP2 · Ponto 3
 
 #### Tabela 6
 
@@ -198,8 +198,6 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | Surface Pressure | 1014.427259 | 6.474616 | 0.006383 | -0.334248 | 979.601257 | 1011.183899 | 1014.359131 | 1017.728119 | 1037.009644 |
 | wind_speed_10m_mean | 4.032609 | 1.831427 | 0.454155 | 0.257920 | 0.092978 | 2.660017 | 3.949816 | 5.298003 | 11.043893 |
 | Hospital Admission | 34.588638 | 13.037979 | 0.376944 | 0.142393 | 9.000000 | 23.000000 | 35.000000 | 45.000000 | 76.000000 |
-
-### TP2 · Ponto 3
 
 #### Tabela 7
 

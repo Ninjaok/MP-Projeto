@@ -20,6 +20,10 @@ Demonstrações dos resultados usados no [relatório](../README.md). As fórmula
 - [4ª Parte - Modelos ARIMA ou SARIMA](#4ª-parte---modelos-arima-ou-sarima)
   - [Ponto 11. Modelo ARIMA ou SARIMA](#ponto-11-modelo-arima-ou-sarima)
   - [Ponto 12. Validação cruzada](#ponto-12-validação-cruzada)
+- [5ª Parte - Previsão utilizando modelos de regressão dinâmica](#5ª-parte---previsão-utilizando-modelos-de-regressão-dinâmica)
+  - [Ponto 13. Modelo de regressão dinâmica](#ponto-13-modelo-de-regressão-dinâmica)
+  - [Ponto 14. Equação do modelo](#ponto-14-equação-do-modelo)
+  - [Ponto 15. Modelo recomendado](#ponto-15-modelo-recomendado)
 
 ## 1ª Parte - Pré-processamento dos dados
 
@@ -152,3 +156,17 @@ Fórmula [F16](formulas.md#f16-aic-aicc-e-jacobiano). Pela mudança de variável
 ### Ponto 12. Validação cruzada
 
 Sem demonstrações neste ponto; ver as contas em [`calculos.md`](calculos.md#ponto-12-validação-cruzada).
+
+## 5ª Parte - Previsão utilizando modelos de regressão dinâmica
+
+### Ponto 13. Modelo de regressão dinâmica
+
+_Por resolver._
+
+### Ponto 14. Equação do modelo
+
+_Por resolver._
+
+### Ponto 15. Modelo recomendado
+
+_Por resolver._
