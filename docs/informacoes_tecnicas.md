@@ -113,9 +113,9 @@ O script corre o código do TP2 sem o alterar e usa uma thread por processo.
 
 Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referidos no [README](../README.md).
 
-### Tabela 1
+### TP2 · Ponto 1
 
-*TP2, ponto 1*
+#### Tabela 1
 
 |  | date | day_of_week | day_of_year | is_weekend | NO2 | PM10 | PM2.5 | Minimum Temperature | Maximum Temperature | Mean Temperature | Relative Humidity | Surface Pressure | wind_speed_10m_mean | wind_dir_10m_mean | Hospital Admission |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -125,9 +125,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 3 | 2009-01-04 | 6 | 4 | True | 77.9 | 19.637500 | 9.545833 | 12.068736 | 14.732208 | 10.619293 | 86.012428 | 1015.891968 | 2.883859 | 339.094513 | 28 |
 | 4 | 2009-01-05 | 0 | 5 | False | 93.7 | 31.083333 | 12.225000 | 10.631892 | 11.859283 | 9.680817 | 73.702499 | 1015.567871 | 3.710683 | 341.350281 | 52 |
 
-### Tabela 2
-
-*TP2, ponto 1*
+#### Tabela 2
 
 |  | date | day_of_week | day_of_year | is_weekend | NO2 | PM10 | PM2.5 | Minimum Temperature | Maximum Temperature | Mean Temperature | Relative Humidity | Surface Pressure | wind_speed_10m_mean | wind_dir_10m_mean | Hospital Admission |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -137,9 +135,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 3 | 2009-01-04 | 6 | 4 | True | 77.9 | 19.637500 | 9.545833 | 10.619293 | 14.732208 | 12.068736 | 86.012428 | 1015.891968 | 2.883859 | 339.094513 | 28 |
 | 4 | 2009-01-05 | 0 | 5 | False | 93.7 | 31.083333 | 12.225000 | 9.680817 | 11.859283 | 10.631892 | 73.702499 | 1015.567871 | 3.710683 | 341.350281 | 52 |
 
-### Tabela 3
-
-*TP2, ponto 1*
+#### Tabela 3
 
 |  | date | PM10 | PM2.5 |
 | --- | ---: | ---: | ---: |
@@ -157,18 +153,16 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 2811 | 2016-09-12 | 11.391888 | 13.391401 |
 | 2812 | 2016-09-13 | 12.051241 | 14.275177 |
 
-### Tabela 4
-
-*TP2, Correção das concentrações de partículas (PM10 e PM2.5)*
+#### Tabela 4
 
 |  | Média antes | Média depois | DP antes | DP depois | Dif. média | Dif. DP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | PM10 | 25.5041 | 25.5359 | 11.2078 | 11.1873 | 0.0318 | 0.0205 |
 | PM2.5 | 12.5850 | 12.5749 | 6.3746 | 6.3677 | 0.0101 | 0.0069 |
 
-### Tabela 5
+### TP2 · Ponto 2
 
-*TP2, ponto 2*
+#### Tabela 5
 
 |  | Dados lidos do ficheiro | Marcados na Q1 (PM2.5 > PM10) | Depois da interpolação |
 | --- | ---: | ---: | ---: |
@@ -188,9 +182,9 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | wind_dir_10m_mean | 0 | 0 | 0 |
 | Hospital Admission | 0 | 0 | 0 |
 
-### Tabela 6
+### TP2 · Ponto 8
 
-*TP2, ponto 8*
+#### Tabela 6
 
 |  | média | desvio padrão | CV | assimetria | mínimo | 25% | 50% | 75% | máximo |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -205,9 +199,9 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | wind_speed_10m_mean | 4.032609 | 1.831427 | 0.454155 | 0.257920 | 0.092978 | 2.660017 | 3.949816 | 5.298003 | 11.043893 |
 | Hospital Admission | 34.588638 | 13.037979 | 0.376944 | 0.142393 | 9.000000 | 23.000000 | 35.000000 | 45.000000 | 76.000000 |
 
-### Tabela 7
+### TP2 · Ponto 3
 
-*TP2, 3.2 Indique e caracterize a presença de outliers nos dados*
+#### Tabela 7
 
 |  | Variável | Limite inferior | Limite superior | Outliers (1,5·IQ) | Extremos (3·IQ) | Meses mais frequentes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -222,9 +216,9 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 8 | wind_speed_10m_mean | -1.3 | 9.3 | 11 | 0 | [3, 1, 2] |
 | 9 | Hospital Admission | -10.0 | 78.0 | 0 | 0 | [] |
 
-### Tabela 8
+### TP2 · Ponto 4
 
-*TP2, ponto 4*
+#### Tabela 8
 
 | date | seg | ter | qua | qui | sex | sáb | dom |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -237,9 +231,9 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 2015 | 44.3 | 44.4 | 41.4 | 40.8 | 39.7 | 18.4 | 18.9 |
 | 2016 | 45.6 | 43.6 | 43.3 | 40.1 | 40.3 | 19.3 | 19.0 |
 
-### Tabela 9
+### TP2 · Ponto 6
 
-*TP2, ponto 6*
+#### Tabela 9
 
 | Ano | Dias úteis | Fim de semana | Diferença | Razão |
 | --- | ---: | ---: | ---: | ---: |
@@ -252,9 +246,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 2015 | 42.12 | 18.62 | 23.50 | 2.26 |
 | 2016 | 42.54 | 19.15 | 23.39 | 2.22 |
 
-### Tabela 10
-
-*TP2, ponto 6*
+#### Tabela 10
 
 |  | seg | ter | qua | qui | sex | sáb | dom |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -262,17 +254,13 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | STL periódica | 6.98 | 7.77 | 4.93 | 4.38 | 3.67 | -14.48 | -13.26 |
 | Clássica multiplicativa (fator) | 1.20 | 1.23 | 1.14 | 1.12 | 1.10 | 0.59 | 0.62 |
 
-### Tabela 11
-
-*TP2, ponto 6*
+#### Tabela 11
 
 | date | 2009 | 2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Média anual da tendência (STL) | 36.7 | 37.2 | 37.2 | 36.5 | 27.7 | 30.1 | 35.4 | 35.9 |
 
-### Tabela 12
-
-*TP2, ponto 6*
+#### Tabela 12
 
 | Ano | seg | ter | qua | qui | sex | sáb | dom |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -285,18 +273,16 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 2015 | 8.9 | 9.0 | 6.1 | 5.4 | 4.3 | -17.0 | -16.6 |
 | 2016 | 9.8 | 7.7 | 7.4 | 4.1 | 4.4 | -16.8 | -16.7 |
 
-### Tabela 13
+### TP2 · Ponto 7
 
-*TP2, ponto 7*
+#### Tabela 13
 
 |  | Limite inferior | Limite superior | Outliers abaixo | Outliers acima | Extremos (3·IQ) |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Clássica | -16.2 | 16.3 | 41 | 19 | 1 |
 | STL | -16.4 | 16.5 | 43 | 19 | 1 |
 
-### Tabela 14
-
-*TP2, ponto 7*
+#### Tabela 14
 
 | date | Resíduo | Dia da semana | Admissões |
 | --- | ---: | ---: | ---: |
@@ -311,18 +297,14 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 2009-12-01 | -23.1 | ter | 23 |
 | 2011-12-01 | -23.0 | qui | 17 |
 
-### Tabela 15
-
-*TP2, ponto 7*
+#### Tabela 15
 
 |  | seg | ter | qua | qui | sex | sáb | dom |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Abaixo | 9 | 11 | 6 | 9 | 8 | 0 | 0 |
 | Acima | 4 | 4 | 3 | 3 | 2 | 2 | 1 |
 
-### Tabela 16
-
-*TP2, ponto 7*
+#### Tabela 16
 
 |  | Outliers (1,5·IQ) |
 | --- | ---: |
@@ -330,9 +312,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | Resíduo da clássica | 60 |
 | Resíduo da STL | 62 |
 
-### Tabela 17
-
-*TP2, ponto 7*
+#### Tabela 17
 
 |  | Dia da semana | Admissões | Resíduo STL | Sentido |
 | --- | ---: | ---: | ---: | ---: |
@@ -361,9 +341,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 09/02/2016 | ter | 14 | -31.2 | abaixo |
 | 04/04/2016 | seg | 66 | 19.9 | acima |
 
-### Tabela 18
-
-*TP2, ponto 7*
+#### Tabela 18
 
 | Carnaval (terça-feira) | Admissões | Resíduo STL | Tolerância de ponto |
 | --- | ---: | ---: | ---: |
@@ -376,9 +354,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 17/02/2015 | 46 | -5.3 | não |
 | 09/02/2016 | 14 | -31.2 | sim |
 
-### Tabela 19
-
-*TP2, ponto 7*
+#### Tabela 19
 
 |  | Dia | Feriado | Admissões | Resíduo STL |
 | --- | ---: | ---: | ---: | ---: |
@@ -394,9 +370,9 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 01/11/2016 | ter | sim | 21 | -19.3 |
 | 01/12/2016 | qui | sim | 23 | -20.6 |
 
-### Tabela 20
+### TP2 · Ponto 8
 
-*TP2, 3ª Parte - Previsão do número de admissões*
+#### Tabela 20
 
 | date | Admissões (original) | Admissões (corrigida) |
 | --- | ---: | ---: |
@@ -425,9 +401,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 2016-02-09 | 14 | 45 |
 | 2016-04-04 | 66 | 46 |
 
-### Tabela 21
-
-*TP2, ponto 8*
+#### Tabela 21
 
 |  | ME | RMSE | MAE | MAPE |
 | --- | ---: | ---: | ---: | ---: |
@@ -436,9 +410,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | Naïve | -20.900 | 22.967 | 20.900 | 54.026 |
 | Deriva | -20.968 | 23.026 | 20.968 | 54.180 |
 
-### Tabela 22
-
-*TP2, ponto 8*
+#### Tabela 22
 
 | date | 22/12 | 23/12 | 24/12 | 25/12 | 26/12 | 27/12 | 28/12 | 29/12 | 30/12 | 31/12 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -447,9 +419,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | Limite inferior | 40.1 | 34.1 | 3.1 | 15.1 | 32.1 | 37.1 | 49.1 | 33.1 | 27.1 | -3.9 |
 | Limite superior | 73.9 | 67.9 | 36.9 | 48.9 | 65.9 | 70.9 | 82.9 | 80.9 | 74.9 | 43.9 |
 
-### Tabela 23
-
-*TP2, ponto 8*
+#### Tabela 23
 
 | date | Yt-1 | Yt (real) | Ŷt = Yt-1 (percurso) | Naïve avaliado |
 | --- | ---: | ---: | ---: | ---: |
@@ -464,9 +434,9 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 2016-12-30 | 50.0 | 53 | 50.0 | 66 |
 | 2016-12-31 | 53.0 | 39 | 53.0 | 66 |
 
-### Tabela 24
+### TP2 · Ponto 9
 
-*TP2, ponto 9*
+#### Tabela 24
 
 |  | α (nível) | β* (tendência) | γ (sazonalidade) |
 | --- | ---: | ---: | ---: |
@@ -476,9 +446,9 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | Holt-Winters multiplicativo (A,A,M) | 0.121 | 0.003 | 0.068 |
 | Holt-Winters aditivo sobre log | 0.120 | 0.000 | 0.073 |
 
-### Tabela 25
+### TP2 · Ponto 10
 
-*TP2, ponto 10*
+#### Tabela 25
 
 |  | ME | RMSE | MAE | MAPE |
 | --- | ---: | ---: | ---: | ---: |
@@ -492,9 +462,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | Naïve | -20.900 | 22.967 | 20.900 | 54.026 |
 | Deriva | -20.968 | 23.026 | 20.968 | 54.180 |
 
-### Tabela 26
-
-*TP2, ponto 10*
+#### Tabela 26
 
 |  | Observado | HW aditivo | Erro HW aditivo | Naïve sazonal | HW multiplicativo | HW sobre log |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -509,9 +477,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 30/12 (sex) | 53 | 51.2 | 1.8 | 51 | 53.9 | 53.8 |
 | 31/12 (sáb) | 39 | 28.3 | 10.7 | 20 | 24.2 | 24.2 |
 
-### Tabela 27
-
-*TP2, Validação pelos resíduos do método escolhido*
+#### Tabela 27
 
 | Pressuposto | Resultado | Teste |
 | --- | --- | --- |
@@ -519,9 +485,9 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | Ausência de autocorrelação | ✘ rejeitada: $Q=74{,}5$, valor-p ≈ 2 × 10⁻¹¹ | Ljung-Box ($L=14$) |
 | Normalidade | ✘ rejeitada: $JB=284{,}6$, valor-p ≈ 2 × 10⁻⁶² | Jarque-Bera |
 
-### Tabela 28
+### TP2 · Ponto 11
 
-*TP2, ponto 11*
+#### Tabela 28
 
 |  | mean | std | std/média |
 | --- | ---: | ---: | ---: |
@@ -533,9 +499,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | sáb | 20.01 | 5.72 | 0.29 |
 | dom | 21.22 | 5.69 | 0.27 |
 
-### Tabela 29
-
-*TP2, ponto 11*
+#### Tabela 29
 
 | date | mean | std | std/média |
 | --- | ---: | ---: | ---: |
@@ -548,9 +512,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 2015 | 35.48 | 13.43 | 0.38 |
 | 2016 | 35.60 | 13.49 | 0.38 |
 
-### Tabela 30
-
-*TP2, ponto 11*
+#### Tabela 30
 
 |  | Média | Desvio padrão | ADF-3 estat. | ADF-3 valor-p | ADF-2 estat. | ADF-2 valor-p | ADF-1 estat. | ADF-1 valor-p | KPSS(c) estat. | KPSS(c) valor-p | KPSS(ct) estat. | KPSS(ct) valor-p |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -559,36 +521,28 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | ∇₇Yt (D=1) | 0.015 | 8.620 | -12.011 | 0.000 | -11.980 | 0.000 | -11.982 | 0.000 | 0.036 | 0.10 | 0.015 | 0.10 |
 | ∇∇₇Yt (d=1, D=1) | -0.004 | 11.057 | -19.283 | 0.000 | -19.285 | 0.000 | -19.288 | 0.000 | 0.047 | 0.10 | 0.017 | 0.10 |
 
-### Tabela 31
-
-*TP2, ponto 11*
+#### Tabela 31
 
 |  | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | ACF | 0.176 | 0.039 | 0.064 | 0.027 | 0.038 | -0.053 | -0.426 | -0.058 | -0.008 | -0.033 | -0.028 | -0.049 | 0.001 | -0.020 |
 | PACF | 0.176 | 0.008 | 0.058 | 0.006 | 0.032 | -0.071 | -0.424 | 0.093 | 0.014 | 0.020 | -0.005 | -0.016 | -0.013 | -0.252 |
 
-### Tabela 32
-
-*TP2, ponto 11*
+#### Tabela 32
 
 |  | 7 | 14 | 21 | 28 | 35 | 42 | 49 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | ACF | -0.426 | -0.020 | -0.019 | -0.004 | 0.027 | -0.024 | 0.015 |
 | PACF | -0.424 | -0.252 | -0.199 | -0.156 | -0.105 | -0.100 | -0.075 |
 
-### Tabela 33
-
-*TP2, ponto 11*
+#### Tabela 33
 
 |  | Original | Logaritmo |
 | --- | ---: | ---: |
 | dias úteis | 0.261 | 0.288 |
 | fins de semana | 0.278 | 0.269 |
 
-### Tabela 34
-
-*TP2, ponto 11*
+#### Tabela 34
 
 |  | p | q | P | Q | parâmetros | AIC | AICc | BIC | todos \|z\|>1,96 | Ljung-Box (L=14) valor-p | convergiu |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -603,9 +557,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 9 | 2 | 0 | 1 | 1 | 5 | 19569.230 | 19569.250 | 19599.100 | True | 0.000 | True |
 | 10 | 2 | 0 | 0 | 1 | 4 | 19586.388 | 19586.402 | 19610.285 | True | 0.000 | True |
 
-### Tabela 35
-
-*TP2, ponto 11*
+#### Tabela 35
 
 |  | p | q | P | Q | parâmetros | AIC | AICc | BIC | todos \|z\|>1,96 | Ljung-Box (L=14) valor-p | convergiu |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -615,9 +567,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 4 | 1 | 2 | 0 | 1 | 5 | 19235.735 | 19235.756 | 19265.606 | True | 0.001 | True |
 | 5 | 1 | 1 | 1 | 1 | 5 | 19236.698 | 19236.719 | 19266.569 | True | 0.000 | True |
 
-### Tabela 36
-
-*TP2, ponto 11*
+#### Tabela 36
 
 |  | estimativa | erro padrão | z | valor-p |
 | --- | ---: | ---: | ---: | ---: |
@@ -627,9 +577,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | ar.S.L7 | 0.1240 | 0.0186 | 6.6504 | 0.0 |
 | ma.S.L7 | -0.9483 | 0.0072 | -132.1640 | 0.0 |
 
-### Tabela 37
-
-*TP2, ponto 11*
+#### Tabela 37
 
 |  | Q | valor-p |
 | --- | ---: | ---: |
@@ -637,9 +585,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | L=21 | 13.0060 | 0.6723 |
 | L=28 | 22.0465 | 0.5174 |
 
-### Tabela 38
-
-*TP2, ponto 11*
+#### Tabela 38
 
 | Data | Resíduo (ln) | Dia | Admissões |
 | --- | ---: | ---: | ---: |
@@ -659,9 +605,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 2015-12-24 | -0.79 | qui | 20.0 |
 | 2009-10-05 | -0.78 | seg | 21.0 |
 
-### Tabela 39
-
-*TP2, ponto 11*
+#### Tabela 39
 
 | Pressuposto | Resultado | Teste |
 | --- | --- | --- |
@@ -670,9 +614,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | Variância constante | desvio padrão entre 0,19 e 0,23 por ano e entre 0,18 e 0,22 por dia da semana | gráficos e desvios padrão por grupo |
 | Normalidade | rejeitada: JB = 705, valor-p ≈ 10⁻¹⁵³ (assimetria −0,70; curtose 4,97) | Jarque-Bera |
 
-### Tabela 40
-
-*TP2, ponto 11*
+#### Tabela 40
 
 |  | Observado | Previsão SARIMA (ln) | IC 95% normal | IC 95% bootstrap | Holt-Winters aditivo (Q10) |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -687,9 +629,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 2016-12-30 | 53 | 51.2 | [32.2 ; 77.3] | [30.5 ; 74.5] | 51.2 |
 | 2016-12-31 | 39 | 23.1 | [14.5 ; 34.9] | [13.2 ; 33.3] | 28.3 |
 
-### Tabela 41
-
-*TP2, ponto 11*
+#### Tabela 41
 
 |  | ME | RMSE | MAE | MAPE | RMSE 1 passo (treino) |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -698,9 +638,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | Holt-Winters aditivo (Q10) | 0.796 | 7.293 | 5.519 | 13.120 | 6.810 |
 | Naïve sazonal (m=7) | -0.600 | 8.933 | 7.200 | 17.262 | NaN |
 
-### Tabela 42
-
-*TP2, ponto 11*
+#### Tabela 42
 
 | date | Observado | Erro SARIMA (ln) | Erro Holt-Winters |
 | --- | ---: | ---: | ---: |
@@ -715,9 +653,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 2016-12-30 (sex) | 53 | 1.8 | 1.8 |
 | 2016-12-31 (sáb) | 39 | 15.9 | 10.7 |
 
-### Tabela 43
-
-*TP2, ponto 11*
+#### Tabela 43
 
 |  | σ (ln) | assimetria | curtose | Jarque-Bera | Ljung-Box (L=14) valor-p | AIC + jacobiano |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -725,9 +661,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | Treino original, sem feriado | 0.221 | -0.948 | 6.210 | 1676.017 | 0.493 | 19600.682 |
 | Treino original, com feriado | 0.190 | -0.265 | 4.101 | 179.668 | 0.819 | 18719.727 |
 
-### Tabela 44
-
-*TP2, ponto 11*
+#### Tabela 44
 
 |  | ME | RMSE | MAE | MAPE |
 | --- | ---: | ---: | ---: | ---: |
@@ -735,9 +669,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | SARIMA (ln) | 1.254 | 8.479 | 6.097 | 16.022 |
 | Holt-Winters aditivo (Q10) | 0.796 | 7.293 | 5.519 | 13.120 |
 
-### Tabela 45
-
-*TP2, ponto 11*
+#### Tabela 45
 
 |  | 22/12 (qui) | 23/12 (sex) | 24/12 (sáb) | 25/12 (dom) | 26/12 (seg) | 27/12 (ter) | 28/12 (qua) | 29/12 (qui) | 30/12 (sex) | 31/12 (sáb) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -746,9 +678,9 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | SARIMA (ln) | 51.3 | 51.6 | 22.9 | 24.2 | 55.6 | 54.8 | 55.0 | 48.9 | 51.2 | 23.1 |
 | Holt-Winters aditivo | 47.6 | 51.2 | 28.3 | 28.6 | 55.4 | 53.5 | 51.2 | 47.6 | 51.2 | 28.3 |
 
-### Tabela 46
+### TP2 · Ponto 12
 
-*TP2, ponto 12*
+#### Tabela 46
 
 |  | ME | RMSE | MAE | MAPE |
 | --- | ---: | ---: | ---: | ---: |
@@ -758,9 +690,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | SARIMA (ln) + feriado | -0.253 | 6.220 | 4.704 | 16.236 |
 | Naïve sazonal (m=7) | -0.093 | 8.562 | 6.250 | 21.601 |
 
-### Tabela 47
-
-*TP2, ponto 12*
+#### Tabela 47
 
 | h | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -770,18 +700,14 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | SARIMA (ln) + feriado | 6.53 | 6.54 | 4.47 | 4.96 | 6.97 | 6.39 | 6.77 | 7.07 | 7.09 | 4.63 |
 | Naïve sazonal (m=7) | 9.42 | 9.31 | 5.46 | 5.79 | 9.66 | 9.28 | 9.46 | 9.52 | 10.07 | 5.78 |
 
-### Tabela 48
-
-*TP2, ponto 12*
+#### Tabela 48
 
 |  | Holt-Winters aditivo (Q10) | SARIMA (ln) | SARIMA (escala original) | SARIMA (ln) + feriado | Naïve sazonal (m=7) |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Janelas com feriado | 8.976 | 9.082 | 9.071 | 6.106 | 10.061 |
 | Janelas sem feriado | 5.951 | 5.895 | 5.920 | 5.783 | 7.394 |
 
-### Tabela 49
-
-*TP2, ponto 12*
+#### Tabela 49
 
 |  | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | Média (6 janelas) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -791,9 +717,9 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | SARIMA (ln) + feriado | 6.03 | 12.70 | 5.31 | 9.53 | 13.56 | 8.99 | 9.35 |
 | Naïve sazonal (m=7) | 5.59 | 16.80 | 8.94 | 19.00 | 16.47 | 8.93 | 12.62 |
 
-### Tabela 50
+### TP1 · Resumo
 
-*TP1, Resultados do TP1 no conjunto de teste*
+#### Tabela 50
 
 |  | ME | RMSE | MAE | MAPE |
 | --- | ---: | ---: | ---: | ---: |
@@ -807,9 +733,9 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | Naïve | -20.900 | 22.967 | 20.900 | 54.026 |
 | Deriva | -20.968 | 23.026 | 20.968 | 54.180 |
 
-### Tabela 51
+### TP1 · Ponto 1
 
-*TP1, ponto 1*
+#### Tabela 51
 
 |  | date | day_of_week | day_of_year | is_weekend | NO2 | PM10 | PM2.5 | Minimum Temperature | Maximum Temperature | Mean Temperature | Relative Humidity | Surface Pressure | wind_speed_10m_mean | wind_dir_10m_mean | Hospital Admission |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -819,9 +745,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 3 | 2009-01-04 | 6 | 4 | True | 77.9 | 19.637500 | 9.545833 | 12.068736 | 14.732208 | 10.619293 | 86.012428 | 1015.891968 | 2.883859 | 339.094513 | 28 |
 | 4 | 2009-01-05 | 0 | 5 | False | 93.7 | 31.083333 | 12.225000 | 10.631892 | 11.859283 | 9.680817 | 73.702499 | 1015.567871 | 3.710683 | 341.350281 | 52 |
 
-### Tabela 52
-
-*TP1, ponto 1*
+#### Tabela 52
 
 |  | date | day_of_week | day_of_year | is_weekend | NO2 | PM10 | PM2.5 | Minimum Temperature | Maximum Temperature | Mean Temperature | Relative Humidity | Surface Pressure | wind_speed_10m_mean | wind_dir_10m_mean | Hospital Admission |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -831,9 +755,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 3 | 2009-01-04 | 6 | 4 | True | 77.9 | 19.637500 | 9.545833 | 10.619293 | 14.732208 | 12.068736 | 86.012428 | 1015.891968 | 2.883859 | 339.094513 | 28 |
 | 4 | 2009-01-05 | 0 | 5 | False | 93.7 | 31.083333 | 12.225000 | 9.680817 | 11.859283 | 10.631892 | 73.702499 | 1015.567871 | 3.710683 | 341.350281 | 52 |
 
-### Tabela 53
-
-*TP1, ponto 1*
+#### Tabela 53
 
 |  | date | PM10 | PM2.5 |
 | --- | ---: | ---: | ---: |
@@ -851,18 +773,16 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 2811 | 2016-09-12 | 11.391888 | 13.391401 |
 | 2812 | 2016-09-13 | 12.051241 | 14.275177 |
 
-### Tabela 54
-
-*TP1, ponto 1*
+#### Tabela 54
 
 |  | Média antes | Média depois | DP antes | DP depois | Dif. média | Dif. DP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | PM10 | 25.5041 | 25.5359 | 11.2078 | 11.1873 | 0.0318 | 0.0205 |
 | PM2.5 | 12.5850 | 12.5749 | 6.3746 | 6.3677 | 0.0101 | 0.0069 |
 
-### Tabela 55
+### TP1 · Ponto 3
 
-*TP1, 3.1 Efetue uma análise descritiva dos dados, comentado todos*
+#### Tabela 55
 
 |  | mean | std | CV | skew | min | 25% | 50% | 75% | max |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -878,9 +798,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | wind_dir_10m_mean | 241.860048 | 118.876084 | 0.491508 | -0.871751 | 0.005127 | 165.554127 | 297.483643 | 339.531754 | 359.954773 |
 | Hospital Admission | 34.588638 | 13.037979 | 0.376944 | 0.142393 | 9.000000 | 23.000000 | 35.000000 | 45.000000 | 76.000000 |
 
-### Tabela 56
-
-*TP1, 3.2 Indique e caracterize a presença de outliers nos dados*
+#### Tabela 56
 
 |  | Variável | Limite inferior | Limite superior | Outliers (1,5·IQ) | Extremos (3·IQ) | Meses mais frequentes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -895,9 +813,9 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 8 | wind_speed_10m_mean | -1.3 | 9.3 | 11 | 0 | [3, 1, 2] |
 | 9 | Hospital Admission | -10.0 | 78.0 | 0 | 0 | [] |
 
-### Tabela 57
+### TP1 · Ponto 6
 
-*TP1, ponto 6*
+#### Tabela 57
 
 |  | seg | ter | qua | qui | sex | sáb | dom |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -911,26 +829,22 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | STL 2015 | 7.6 | 7.2 | 5.8 | 3.3 | 3.7 | -14.2 | -13.4 |
 | STL 2016 | 7.8 | 7.0 | 6.1 | 2.9 | 3.7 | -14.1 | -13.5 |
 
-### Tabela 58
-
-*TP1, ponto 6*
+#### Tabela 58
 
 | date | 2009 | 2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Média anual da tendência (STL) | 36.7 | 37.2 | 37.2 | 36.5 | 27.7 | 30.1 | 35.4 | 35.9 |
 
-### Tabela 59
+### TP1 · Ponto 7
 
-*TP1, ponto 7*
+#### Tabela 59
 
 | | Limite inferior | Limite superior | Abaixo | Acima |
 | --- | --- | --- | --- | --- |
 | Clássica | -16,2 | 16,3 | 41 | 19 |
 | STL | -16,3 | 16,4 | 43 | 18 |
 
-### Tabela 60
-
-*TP1, ponto 7*
+#### Tabela 60
 
 |  | Clássica | STL |
 | --- | ---: | ---: |
@@ -940,9 +854,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | Outliers acima | 19.0 | 18.0 |
 | Extremos (3·IQ) | 1.0 | 1.0 |
 
-### Tabela 61
-
-*TP1, ponto 7*
+#### Tabela 61
 
 | date | Resíduo | Dia da semana | Admissões |
 | --- | ---: | ---: | ---: |
@@ -957,18 +869,14 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 2011-12-01 | -23.5 | qui | 17 |
 | 2016-04-25 | -23.0 | seg | 20 |
 
-### Tabela 62
-
-*TP1, ponto 7*
+#### Tabela 62
 
 |  | seg | ter | qua | qui | sex | sáb | dom |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Abaixo | 10 | 11 | 6 | 8 | 8 | 0 | 0 |
 | Acima | 3 | 4 | 3 | 3 | 2 | 2 | 1 |
 
-### Tabela 63
-
-*TP1, ponto 7*
+#### Tabela 63
 
 |  | Outliers (1,5·IQ) |
 | --- | ---: |
@@ -976,9 +884,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | Resíduo da clássica | 60 |
 | Resíduo da STL | 61 |
 
-### Tabela 64
-
-*TP1, ponto 7*
+#### Tabela 64
 
 |  | Dia da semana | Admissões | Resíduo STL | Sentido |
 | --- | ---: | ---: | ---: | ---: |
@@ -1007,26 +913,9 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 09/02/2016 | ter | 14 | -30.5 | abaixo |
 | 04/04/2016 | seg | 66 | 19.1 | acima |
 
-### Tabela 65
+### TP1 · Ponto 8
 
-*TP1, 3ª Parte - Previsão do número de admissões*
-
-| date | Yt-1 | Yt (real) | Ŷt = Yt-1 (naïve) |
-| --- | ---: | ---: | ---: |
-| 2016-12-22 | 66.0 | 53 | 66.0 |
-| 2016-12-23 | 53.0 | 45 | 53.0 |
-| 2016-12-24 | 45.0 | 29 | 45.0 |
-| 2016-12-25 | 29.0 | 32 | 29.0 |
-| 2016-12-26 | 32.0 | 38 | 32.0 |
-| 2016-12-27 | 38.0 | 57 | 38.0 |
-| 2016-12-28 | 57.0 | 55 | 57.0 |
-| 2016-12-29 | 55.0 | 50 | 55.0 |
-| 2016-12-30 | 50.0 | 53 | 50.0 |
-| 2016-12-31 | 53.0 | 39 | 53.0 |
-
-### Tabela 66
-
-*TP1, 3ª Parte - Previsão do número de admissões*
+#### Tabela 65
 
 | date | Yt-1 | Yt (real) | Ŷt = Yt-1 (naïve) |
 | --- | ---: | ---: | ---: |
@@ -1041,9 +930,24 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | 2016-12-30 | 50.0 | 53 | 50.0 |
 | 2016-12-31 | 53.0 | 39 | 53.0 |
 
-### Tabela 67
+#### Tabela 66
 
-*TP1, ponto 9*
+| date | Yt-1 | Yt (real) | Ŷt = Yt-1 (naïve) |
+| --- | ---: | ---: | ---: |
+| 2016-12-22 | 66.0 | 53 | 66.0 |
+| 2016-12-23 | 53.0 | 45 | 53.0 |
+| 2016-12-24 | 45.0 | 29 | 45.0 |
+| 2016-12-25 | 29.0 | 32 | 29.0 |
+| 2016-12-26 | 32.0 | 38 | 32.0 |
+| 2016-12-27 | 38.0 | 57 | 38.0 |
+| 2016-12-28 | 57.0 | 55 | 57.0 |
+| 2016-12-29 | 55.0 | 50 | 55.0 |
+| 2016-12-30 | 50.0 | 53 | 50.0 |
+| 2016-12-31 | 53.0 | 39 | 53.0 |
+
+### TP1 · Ponto 9
+
+#### Tabela 67
 
 |  | alpha (nível) | beta (tendência) | gamma (sazonalidade) |
 | --- | ---: | ---: | ---: |
@@ -1052,9 +956,9 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | Holt-Winters multiplicativo (A,A,M) | 0.126 | 0.0 | 0.055 |
 | Holt-Winters aditivo sobre log | 0.120 | 0.0 | 0.073 |
 
-### Tabela 68
+### TP1 · Ponto 10
 
-*TP1, ponto 10*
+#### Tabela 68
 
 |  | ME | RMSE | MAE | MAPE |
 | --- | ---: | ---: | ---: | ---: |
@@ -1068,9 +972,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | Naïve | -20.900 | 22.967 | 20.900 | 54.026 |
 | Deriva | -20.968 | 23.026 | 20.968 | 54.180 |
 
-### Tabela 69
-
-*TP1, Validação pelos resíduos do método escolhido*
+#### Tabela 69
 
 | Pressuposto | Resultado | Teste |
 | --- | --- | --- |

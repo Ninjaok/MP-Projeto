@@ -442,9 +442,9 @@ Os resíduos do naïve sazonal não são ruído branco (Ljung-Box com $L=14$: $Q
 
 **Método adequado.** O alisamento exponencial atribui maior peso às observações recentes e pesos progressivamente menores às mais antigas. Como a característica dominante da série é a sazonalidade semanal ($m = 7$) e não foi identificada uma tendência persistente (2ª Parte), o método indicado é o Holt-Winters, que acrescenta uma componente sazonal ao alisamento do nível. Na forma aditiva, com nível $\ell_t$, tendência $b_t$ e índices sazonais $s_t$:
 
-📐 Fórmula [F11](docs/formulas.md#f11-holt-winters-aditivo): Holt-Winters aditivo.
+📐 Fórmula [F10](docs/formulas.md#f10-holt-winters-aditivo): Holt-Winters aditivo.
 
-📐 Fórmula [F12](docs/formulas.md#f12-previsão-de-holt-winters): Previsão de Holt-Winters.
+📐 Fórmula [F11](docs/formulas.md#f11-previsão-de-holt-winters): Previsão de Holt-Winters.
 
 Conceitos e componentes do modelo:
 
@@ -572,7 +572,7 @@ Fica escolhido o SARIMA(1,0,2)(1,1,1)₇ em ln(Yt): tem o menor AIC, AICc e BIC 
 
 **Modelo estimado.** Com a convenção do `statsmodels` (polinómios MA com sinal $+$), o modelo é
 
-📐 Fórmula [F13](docs/formulas.md#f13-modelo-sarima102111₇): Modelo SARIMA(1,0,2)(1,1,1)₇.
+📐 Fórmula [F14](docs/formulas.md#f14-modelo-sarima102111₇): Modelo SARIMA(1,0,2)(1,1,1)₇.
 
 Na convenção do Formulário da UC, com sinal $-$ nos polinómios MA, os coeficientes MA têm sinal oposto: $\theta_1=0{,}770$, $\theta_2=0{,}111$ e $\Theta_1=0{,}948$. As estimativas são $\hat\varphi_1=0{,}986$ e $\hat\Phi_1=0{,}124$, e todas têm $|z|>6$. A variância estimada dos erros é $\hat\sigma^2=0{,}0421$ ($\hat\sigma=0{,}205$ em ln).
 
@@ -608,7 +608,7 @@ A tabela dos erros diários mostra que o dia de maior erro, 26/12 (segunda-feira
 
 **Extensão: variável binária de feriado.** O diagnóstico do passo 8 mostrou que a cauda esquerda dos resíduos vem de feriados em dias úteis. Em vez de corrigir esses dias, podem ser modelados: acrescenta-se ao SARIMA uma variável binária $F_t$, igual a 1 num feriado que calhe de segunda a sexta e 0 nos outros dias. O resultado é um modelo de regressão com erros SARIMA (Pasta 10, slides 39 a 52):
 
-📐 Fórmula [F16](docs/formulas.md#f16-regressão-com-erros-sarima): Regressão com erros SARIMA.
+📐 Fórmula [F17](docs/formulas.md#f17-regressão-com-erros-sarima): Regressão com erros SARIMA.
 
 - **Calendário.** Segue o ponto 7: feriados nacionais e o 13 de junho (Santo António, feriado em Lisboa); sem os quatro feriados suspensos em 2013–2015 (Corpo de Deus, 5 de Outubro, 1 de Novembro e 1 de Dezembro); com a tolerância de ponto do Carnaval em 2009–2011 e 2016.
 - **Dados.** O efeito dos feriados tem de ser estimado com os valores reais desses dias, pelo que este modelo usa o treino **original**, sem a correção dos outliers.
