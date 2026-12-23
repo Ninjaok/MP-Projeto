@@ -24,27 +24,27 @@
 - [Como Executar o Projeto](#como-executar-o-projeto)
 - [Objetivo](#objetivo)
 - [Introdução](#introdução)
-- [TP2 · 1ª Parte - Pré-processamento dos dados](#tp2--1ª-parte---pré-processamento-dos-dados)
+- [TP3 · 1ª Parte - Pré-processamento dos dados](#tp3--1ª-parte---pré-processamento-dos-dados)
   - [1. Caso seja necessário efetue transformações/correções nos dados…](#1-caso-seja-necessário-efetue-transformaçõescorreções-nos-dados-iniciais)
   - [2. Verifique se existem dados omissos e, em caso afirmativo,…](#2-verifique-se-existem-dados-omissos-e-em-caso-afirmativo-preencha-os-valores-em-falta)
-- [TP2 · 2ª Parte - Análise e caracterização da série alvo](#tp2--2ª-parte---análise-e-caracterização-da-série-alvo)
+- [TP3 · 2ª Parte - Análise e caracterização da série alvo](#tp3--2ª-parte---análise-e-caracterização-da-série-alvo)
   - [3. Efetue uma análise descritiva dos dados, comentado todos…](#3-efetue-uma-análise-descritiva-dos-dados-comentado-todos-os-valores-e-gráficos-apresentados-indique-e-caracterize-a-presença-de-outliers-nos-dados)
   - [4. Obtenha o cronograma e o correlograma da série e a partir…](#4-obtenha-o-cronograma-e-o-correlograma-da-série-e-a-partir-destes-gráficos-caracterize-justificando-a-série-no-que-diz-respeito-à-tendência-sazonalidade-e-variância)
   - [5. A série é estacionária? Justifique.](#5-a-série-é-estacionária-justifique)
   - [6. Apresente os resultados dos métodos de decomposição clássica e…](#6-apresente-os-resultados-dos-métodos-de-decomposição-clássica-e-stl-comente-os-resultados-obtidos)
   - [7. A partir dos resultados obtidos em 6., reavalie a existência de…](#7-a-partir-dos-resultados-obtidos-em-6-reavalie-a-existência-de-outliers-na-série)
-- [TP2 · 3ª Parte - Previsão do número de admissões](#tp2--3ª-parte---previsão-do-número-de-admissões)
+- [TP3 · 3ª Parte - Previsão do número de admissões](#tp3--3ª-parte---previsão-do-número-de-admissões)
   - [8. Utilize um (ou mais) método(s) simples de previsão que…](#8-utilize-um-ou-mais-métodos-simples-de-previsão-que-considere-adequados-para-efetuar-previsões-para-o-conjunto-de-teste)
   - [9. Utilize um (ou mais) método(s) de alisamento exponencial que…](#9-utilize-um-ou-mais-métodos-de-alisamento-exponencial-que-considere-adequados-para-efetuar-previsões-para-o-conjunto-de-teste)
   - [10. Dos métodos considerados em 8. e 9., selecione aquele para o…](#10-dos-métodos-considerados-em-8-e-9-selecione-aquele-para-o-qual-obteve-melhores-resultados-de-previsão)
-- [TP2 · 4ª Parte - Previsão do número de admissões utilizando modelos ARIMA ou SARIMA](#tp2--4ª-parte---previsão-do-número-de-admissões-utilizando-modelos-arima-ou-sarima)
+- [TP3 · 4ª Parte - Previsão do número de admissões utilizando modelos ARIMA ou SARIMA](#tp3--4ª-parte---previsão-do-número-de-admissões-utilizando-modelos-arima-ou-sarima)
   - [11. Utilize um modelo ARIMA ou SARIMA para obter previsões para o…](#11-utilize-um-modelo-arima-ou-sarima-para-obter-previsões-para-o-conjunto-de-teste-explique-detalhadamente-a-escolha-do-modelo-utilizado)
   - [12. Utilizando validação cruzada compare os métodos de previsão…](#12-utilizando-validação-cruzada-compare-os-métodos-de-previsão-selecionado-em-10-e-em-11)
-- [TP1 · Resumo e diferenças face ao TP2](#tp1--resumo-e-diferenças-face-ao-tp2)
 - [TP3 · 5ª Parte - Previsão utilizando modelos de regressão dinâmica](#tp3--5ª-parte---previsão-utilizando-modelos-de-regressão-dinâmica)
   - [13. Utilizando um modelo de regressão dinâmica obtenha um…](#13-utilizando-um-modelo-de-regressão-dinâmica-obtenha-um-modelo-para-prever-ex-post-o-número-de-admissões-utilize-como-possíveis-variáveis-explicativas-as-restantes-variáveis-da-base-de-dados)
   - [14. Apresente a equação do modelo selecionado em 13.](#14-apresente-a-equação-do-modelo-selecionado-em-13)
   - [15. Como conclusão deste trabalho, apresente,…](#15-como-conclusão-deste-trabalho-apresente-fundamentadamente-o-modelo-que-recomenda-seja-utilizado-para-prever-o-número-de-admissões-para-10-dias-pode-ainda-apresentar-ideias-ou-sugestões-para-melhorar-as-previsões-obtidas)
+- [TP1 · Resumo e diferenças face ao TP2](#tp1--resumo-e-diferenças-face-ao-tp2)
 - [Conclusão](#conclusão)
 - [Referências](#referências)
 
@@ -137,7 +137,9 @@ A divisão dos dados usa como treino o período até 21/12/2016 e como teste os 
 
 As tabelas com os valores estão em [`docs/informacoes_tecnicas.md`](docs/informacoes_tecnicas.md#tabelas-de-resultados) as fórmulas em [`docs/formulas.md`](docs/formulas.md), as contas em [`docs/calculos.md`](docs/calculos.md) e as demonstrações em [`docs/provas_matematicas.md`](docs/provas_matematicas.md).
 
-## TP2 · 1ª Parte - Pré-processamento dos dados
+Segue a estrutura do TP3 (pontos 1 a 15): os pontos 1 a 12 são os do TP2 e os pontos 13 a 15 estão por resolver.
+
+## TP3 · 1ª Parte - Pré-processamento dos dados
 
 ### 1. Caso seja necessário efetue transformações/correções nos dados iniciais.
 
@@ -178,7 +180,7 @@ Os únicos valores omissos são, por isso, os 13 pares PM10/PM2.5 que a Q1 marco
 
 📊 Valores: [tabela 5](docs/informacoes_tecnicas.md#tabela-5)
 
-## TP2 · 2ª Parte - Análise e caracterização da série alvo
+## TP3 · 2ª Parte - Análise e caracterização da série alvo
 
 ### 3. Efetue uma análise descritiva dos dados, comentado todos os valores e gráficos apresentados. Indique e caracterize a presença de outliers nos dados.
 
@@ -407,7 +409,7 @@ Mesmo assim, apresentam-se as decomposições **aditivas**, como aproximação, 
 
 📊 Valores: [tabela 14](docs/informacoes_tecnicas.md#tabela-14) · [tabela 15](docs/informacoes_tecnicas.md#tabela-15) · [tabela 16](docs/informacoes_tecnicas.md#tabela-16) · [tabela 17](docs/informacoes_tecnicas.md#tabela-17) · [tabela 18](docs/informacoes_tecnicas.md#tabela-18) · [tabela 19](docs/informacoes_tecnicas.md#tabela-19)
 
-## TP2 · 3ª Parte - Previsão do número de admissões
+## TP3 · 3ª Parte - Previsão do número de admissões
 Comece por dividir os dados: Considere para teste os últimos dez dias, entre 22/12/2016 e 31/12/2016, inclusive. As restantes observações constituem a série de treino.
 
 **Preparação: divisão treino/teste e correção dos outliers.** Os 24 outliers do ponto 7 são acontecimentos reais, mas distorcem a estimação dos modelos. Por isso, no treino, cada um é substituído pelo valor esperado da decomposição: a soma da tendência com a sazonalidade da STL periódica, isto é, o valor que a série teria se o resíduo desse dia fosse zero. Esta correção foi preferida a uma interpolação linear porque preserva o perfil semanal: substituir uma segunda-feira atípica (~17 admissões) pela média dos dias vizinhos esbateria a diferença normal entre dias úteis e fins de semana, enquanto o valor esperado repõe o nível típico de uma segunda-feira (~40 admissões).
@@ -523,7 +525,7 @@ A verificação usa dois testes:
 
 <p align="center"><img src="figures/09_residuos_holt_winters.png" alt="Resíduos do Holt-Winters aditivo" width="100%"></p>
 
-## TP2 · 4ª Parte - Previsão do número de admissões utilizando modelos ARIMA ou SARIMA
+## TP3 · 4ª Parte - Previsão do número de admissões utilizando modelos ARIMA ou SARIMA
 
 Mantém-se a divisão da 3ª parte: os modelos são estimados com o treino até 21/12/2016 (2912 dias, com os 24 *outliers* do ponto 7 corrigidos) e avaliados no teste de 22/12/2016 a 31/12/2016 (10 dias, valores observados).
 
@@ -665,6 +667,22 @@ No teste de 2016 o modelo com feriado não ganha: RMSE de 8,988, contra 8,479 do
 **Conclusão.** A validação cruzada não separa os dois métodos pedidos: o Holt-Winters aditivo da Q10 e o SARIMA(1,0,2)(1,1,1)₇ em ln(Yt) da Q11 têm o mesmo erro (RMSE de 7,11 e 7,08; diferença de 0,4%, não significativa), e o SARIMA em escala original também (7,11). A vantagem do Holt-Winters no teste de 2016 não se repete no conjunto das origens. Entre os dois, ficaríamos com o SARIMA em ln(Yt), porque fornece intervalos de previsão apoiados num diagnóstico dos resíduos validado; se a simplicidade pesar mais, o Holt-Winters, com três parâmetros de alisamento, é uma alternativa igualmente boa a prever.
 
 O modelo que realmente melhora as previsões é o SARIMA em ln(Yt) com a variável binária de feriado: reduz o RMSE em 12,5% (6,22 contra 7,11), é melhor em cerca de dois terços das origens (valor-p ≈ 7 × 10⁻¹²) e trata os feriados de forma explícita, em vez de os corrigir à mão. Como o calendário dos feriados é conhecido com antecedência, é o modelo que recomendamos para prever as admissões. No teste de 2016, que não tem feriados em dias úteis, não mostra esta vantagem.
+
+## TP3 · 5ª Parte - Previsão utilizando modelos de regressão dinâmica
+
+O objetivo é obter um modelo que permita obter melhores previsões do que o modelo já obtido anteriormente na segunda e na terceira parte do trabalho. Deve continuar a considerar a divisão dos dados realizada na 3ª parte.
+
+### 13. Utilizando um modelo de regressão dinâmica obtenha um modelo para prever ex-post o número de admissões. Utilize como possíveis variáveis explicativas as restantes variáveis da base de dados.
+
+_Por resolver._
+
+### 14. Apresente a equação do modelo selecionado em 13.
+
+_Por resolver._
+
+### 15. Como conclusão deste trabalho, apresente, fundamentadamente, o modelo que recomenda seja utilizado para prever o número de admissões para 10 dias. Pode ainda apresentar ideias ou sugestões para melhorar as previsões obtidas.
+
+_Por resolver._
 
 ## TP1 · Resumo e diferenças face ao TP2
 
@@ -947,22 +965,6 @@ A ACF no *lag* 7 é calculada e impressa no código seguinte, permitindo verific
 **Conclusão.** Entre os métodos comparados nos pontos 8 e 9, o Holt-Winters aditivo apresenta o menor erro, embora seja praticamente equivalente à variante mais simples (A,N,A). Os diagnósticos dos resíduos mostram, contudo, que o modelo não elimina toda a dependência temporal nem garante normalidade. Modelos com componentes adicionais, como ARIMA/SARIMA, poderiam ser estudados numa análise posterior. O conjunto de teste tem apenas dez dias e inclui o Natal e o fim de ano; por isso, a avaliação deve ser interpretada tendo em conta esse horizonte curto.
 
 </details>
-
-## TP3 · 5ª Parte - Previsão utilizando modelos de regressão dinâmica
-
-O objetivo é obter um modelo que permita obter melhores previsões do que o modelo já obtido anteriormente na segunda e na terceira parte do trabalho. Deve continuar a considerar a divisão dos dados realizada na 3ª parte.
-
-### 13. Utilizando um modelo de regressão dinâmica obtenha um modelo para prever ex-post o número de admissões. Utilize como possíveis variáveis explicativas as restantes variáveis da base de dados.
-
-_Por resolver._
-
-### 14. Apresente a equação do modelo selecionado em 13.
-
-_Por resolver._
-
-### 15. Como conclusão deste trabalho, apresente, fundamentadamente, o modelo que recomenda seja utilizado para prever o número de admissões para 10 dias. Pode ainda apresentar ideias ou sugestões para melhorar as previsões obtidas.
-
-_Por resolver._
 
 ## Conclusão
 
