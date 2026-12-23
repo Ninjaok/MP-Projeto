@@ -132,24 +132,27 @@ As admissões variam entre 9 e 76, com média 34,6 e mediana 35.
 
 <table>
   <tr>
-    <td width="33%" valign="top"><img src="figures/boxplots/01_boxplot_no2.png" alt="Boxplot: NO2" width="100%"></td>
-    <td width="33%" valign="top"><img src="figures/boxplots/01_boxplot_pm10.png" alt="Boxplot: PM10" width="100%"></td>
-    <td width="33%" valign="top"><img src="figures/boxplots/01_boxplot_pm25.png" alt="Boxplot: PM2.5" width="100%"></td>
+    <td width="50%" valign="top"><img src="figures/boxplots/01_boxplot_no2.png" alt="Boxplot: NO2" width="100%"></td>
+    <td width="50%" valign="top"><img src="figures/boxplots/01_boxplot_pm10.png" alt="Boxplot: PM10" width="100%"></td>
   </tr>
   <tr>
-    <td width="33%" valign="top"><img src="figures/boxplots/01_boxplot_temperatura_minima.png" alt="Boxplot: temperatura mínima" width="100%"></td>
-    <td width="33%" valign="top"><img src="figures/boxplots/01_boxplot_temperatura_media.png" alt="Boxplot: temperatura média" width="100%"></td>
-    <td width="33%" valign="top"><img src="figures/boxplots/01_boxplot_temperatura_maxima.png" alt="Boxplot: temperatura máxima" width="100%"></td>
+    <td width="50%" valign="top"><img src="figures/boxplots/01_boxplot_pm25.png" alt="Boxplot: PM2.5" width="100%"></td>
+    <td width="50%" valign="top"><img src="figures/boxplots/01_boxplot_temperatura_minima.png" alt="Boxplot: temperatura mínima" width="100%"></td>
   </tr>
   <tr>
-    <td width="33%" valign="top"><img src="figures/boxplots/01_boxplot_humidade.png" alt="Boxplot: humidade relativa" width="100%"></td>
-    <td width="33%" valign="top"><img src="figures/boxplots/01_boxplot_pressao.png" alt="Boxplot: pressão à superfície" width="100%"></td>
-    <td width="33%" valign="top"><img src="figures/boxplots/01_boxplot_vento.png" alt="Boxplot: velocidade do vento" width="100%"></td>
+    <td width="50%" valign="top"><img src="figures/boxplots/01_boxplot_temperatura_media.png" alt="Boxplot: temperatura média" width="100%"></td>
+    <td width="50%" valign="top"><img src="figures/boxplots/01_boxplot_temperatura_maxima.png" alt="Boxplot: temperatura máxima" width="100%"></td>
   </tr>
   <tr>
-    <td width="33%" valign="top"><img src="figures/boxplots/01_boxplot_admissoes.png" alt="Boxplot: admissões diárias" width="100%"></td>
-    <td width="33%" valign="top"><img src="figures/02_rosa_dos_ventos.png" alt="Rosa dos ventos da direção do vento" width="100%"></td>
-    <td width="33%"></td>
+    <td width="50%" valign="top"><img src="figures/boxplots/01_boxplot_humidade.png" alt="Boxplot: humidade relativa" width="100%"></td>
+    <td width="50%" valign="top"><img src="figures/boxplots/01_boxplot_pressao.png" alt="Boxplot: pressão à superfície" width="100%"></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="figures/boxplots/01_boxplot_vento.png" alt="Boxplot: velocidade do vento" width="100%"></td>
+    <td width="50%" valign="top"><img src="figures/boxplots/01_boxplot_admissoes.png" alt="Boxplot: admissões diárias" width="100%"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center" valign="top"><img src="figures/02_rosa_dos_ventos.png" alt="Rosa dos ventos da direção do vento" width="50%"></td>
   </tr>
 </table>
 

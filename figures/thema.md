@@ -73,7 +73,7 @@ Aplicado por `aplicar_tema` em `thema.py`.
 
 ## Boxplots das variáveis
 
-`boxplot_com_distribuicao` em `thema.py`, no mesmo padrão do projeto MMIA. Um ficheiro por variável, em `figures/boxplots/01_boxplot_*.png`; no README ficam numa tabela 4×3.
+`boxplot_com_distribuicao` em `thema.py`, no mesmo padrão do projeto MMIA. Um ficheiro por variável, em `figures/boxplots/01_boxplot_*.png`; no README ficam numa tabela de duas colunas, com a última figura centrada.
 
 - Caixa de Q1 a Q3 na cor da variável, com preenchimento a 20 % de opacidade; bigodes pela regra de Tukey (1,5·IQR).
 - Média: losango escuro; outliers: círculos vazios.
