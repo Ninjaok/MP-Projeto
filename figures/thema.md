@@ -86,7 +86,7 @@ A direção do vento é circular e fica como rosa dos ventos.
 
 Um gráfico por ficheiro, com título centrado e estatísticas por baixo. No README, cada par fica numa tabela de duas linhas e uma coluna.
 
-- `03_dia_semana` e `03_mes`: boxplots lado a lado com o violino da distribuição, média (losango) e linha tracejada da média global. Verde nos dias úteis e nos meses; laranja no fim de semana.
+- `03_dia_semana` e `03_mes`: boxplots lado a lado, sem violino, com média (losango) e linha tracejada da média global. Verde nos dias úteis e nos meses; laranja no fim de semana.
 - `04_cronograma_completo` e `04_cronograma_2015`: série em verde e média móvel em `#191919`, com a legenda por baixo.
 - `05_correlograma_49` e `05_correlograma_730`: barras em verde e, por baixo, os valores de r nos desfasamentos principais.
 
