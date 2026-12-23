@@ -12,20 +12,21 @@ Os relatórios em [`docs/tp1/`](../docs/tp1) e [`docs/tp2/`](../docs/tp2) são a
 
 ## Cor de cada variável
 
-Cada variável tem sempre a mesma cor nos gráficos onde aparece sozinha (`CORES_VARIAVEIS`).
+Cada variável tem uma cor única, que nenhuma outra usa, nos gráficos onde aparece sozinha (`CORES_VARIAVEIS`).
 
 | Variável | Unidade | Cor | Hex |
 | --- | :---: | --- | :---: |
 | `Hospital Admission` (série alvo) | admissões | verde | `#008a17` |
 | `NO2` | µg/m³ | roxo | `#9467bd` |
-| `PM10` | µg/m³ | laranja avermelhado | `#e4572e` |
-| `PM2.5` | µg/m³ | amarelo | `#e09b00` |
+| `PM10` | µg/m³ | castanho | `#8c564b` |
+| `PM2.5` | µg/m³ | rosa | `#d4479b` |
 | `Minimum Temperature` | °C | azul | `#257de0` |
-| `Maximum Temperature` | °C | laranja avermelhado | `#e4572e` |
 | `Mean Temperature` | °C | amarelo | `#e09b00` |
-| `Relative Humidity` | % | azul | `#257de0` |
-| `Surface Pressure` | hPa | roxo | `#9467bd` |
-| `wind_speed_10m_mean`, `wind_dir_10m_mean` | m/s, ° | turquesa | `#17888f` |
+| `Maximum Temperature` | °C | vermelho | `#d62728` |
+| `Relative Humidity` | % | ciano | `#17a2c4` |
+| `Surface Pressure` | hPa | índigo | `#3b3f9e` |
+| `wind_speed_10m_mean` | m/s | verde-azeitona | `#7a8b00` |
+| `wind_dir_10m_mean` | ° | cinzento-azulado | `#5f7d8c` |
 
 ## Cor de cada método de previsão
 
