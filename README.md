@@ -49,15 +49,15 @@ Este repositório reúne os trabalhos práticos de Métodos de Previsão do Grup
 
 | Pasta | Conteúdo |
 | --- | --- |
-| [`docs/`](docs) | Relatórios em PDF e HTML |
+| [`docs/`](docs) | Relatórios em PDF e HTML: [`tp1/`](docs/tp1) e [`tp2/`](docs/tp2) |
 | [`notebooks/`](notebooks) | Código: [`tp1.ipynb`](notebooks/tp1.ipynb) e [`tp2.ipynb`](notebooks/tp2.ipynb) |
 | [`data/`](data) | [`dados_mp_202627.xlsx`](data/dados_mp_202627.xlsx), usado pelos dois notebooks |
 | [`figures/`](figures) | Figuras deste relatório, extraídas do notebook do TP2 |
 
 | Trabalho | Conteúdo | Relatórios |
 | --- | --- | --- |
-| TP1 | Pontos 1 a 10 | [PDF](docs/tp1_relatorio.pdf) · [PDF, formato 2](docs/tp1_relatorio_formato2.pdf) · [HTML](docs/tp1_relatorio.html) |
-| TP2 | Pontos 1 a 12: revê o TP1 e acrescenta SARIMA e validação cruzada | [PDF](docs/tp2_relatorio.pdf) · [HTML](docs/tp2_relatorio.html) |
+| TP1 | Pontos 1 a 10 | [PDF](docs/tp1/tp1_relatorio.pdf) · [PDF, formato 2](docs/tp1/tp1_relatorio_formato2.pdf) · [HTML](docs/tp1/tp1_relatorio.html) |
+| TP2 | Pontos 1 a 12: revê o TP1 e acrescenta SARIMA e validação cruzada | [PDF](docs/tp2/tp2_relatorio.pdf) · [HTML](docs/tp2/tp2_relatorio.html) |
 
 O relatório abaixo resume o TP2, que é a versão mais recente.
 
