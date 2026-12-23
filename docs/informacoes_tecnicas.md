@@ -1,6 +1,6 @@
 # Informações técnicas
 
-Projeto de Métodos de Previsão (ISEL, 2026/2027). As demonstrações e as contas estão em [`provas_matematicas.md`](provas_matematicas.md).
+Projeto de Métodos de Previsão (ISEL, 2026/2027). Ver também [`formulas.md`](formulas.md), [`calculos.md`](calculos.md) e [`provas_matematicas.md`](provas_matematicas.md).
 
 ## Ambiente
 
