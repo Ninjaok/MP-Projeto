@@ -11,6 +11,7 @@
 **Repositório:** [MP-Projeto](https://github.com/Ninjaok/MP-Projeto)  
 **Curso:** [Mestrado em Matemática Aplicada para a Indústria](https://www.isel.pt/curso/mestrado/mestrado-em-matematica-aplicada-para-industria)  
 **Unidade Curricular:** Métodos de Previsão  
+**Professor:** [Ana Alexandra Martins](https://www.isel.pt/docentes/ana-alexandra-antunes-figueiredo-martins)  
 **Ano letivo:** 2026/2027  
 
 ---
@@ -36,7 +37,7 @@
 
 - [Luan Ribeiro](https://github.com/Ninjaok) - 54993
 - [Artur Albuquerque](https://www.linkedin.com/in/artur-albuquerque/) - 55793
-- Samuel Pires - 55799
+- [Samuel Pires](https://www.linkedin.com/in/samuelcfpires/) - 55799
 
 ## Palavras-Chave
 
@@ -48,15 +49,21 @@ Este repositório reúne os trabalhos práticos de Métodos de Previsão do Grup
 
 | Pasta | Conteúdo |
 | --- | --- |
-| [`MP_TP1_G2/`](MP_TP1_G2) | Trabalho Prático 1, pontos 1 a 10 ([notebook](MP_TP1_G2/MP_TP1_G2.ipynb), [PDF](MP_TP1_G2/MP_TP1_G2_format1.pdf)) |
-| [`MP_TP2_G2/`](MP_TP2_G2) | Trabalho Prático 2, pontos 1 a 12: revê o TP1 e acrescenta SARIMA e validação cruzada ([notebook](MP_TP2_G2/MP_TP2_G2.ipynb), [PDF](MP_TP2_G2/MP_TP2_G2.pdf)) |
+| [`docs/`](docs) | Relatórios em PDF e HTML |
+| [`notebooks/`](notebooks) | Código: [`tp1.ipynb`](notebooks/tp1.ipynb) e [`tp2.ipynb`](notebooks/tp2.ipynb) |
+| [`data/`](data) | [`dados_mp_202627.xlsx`](data/dados_mp_202627.xlsx), usado pelos dois notebooks |
 | [`figures/`](figures) | Figuras deste relatório, extraídas do notebook do TP2 |
+
+| Trabalho | Conteúdo | Relatórios |
+| --- | --- | --- |
+| TP1 | Pontos 1 a 10 | [PDF](docs/tp1_relatorio.pdf) · [PDF, formato 2](docs/tp1_relatorio_formato2.pdf) · [HTML](docs/tp1_relatorio.html) |
+| TP2 | Pontos 1 a 12: revê o TP1 e acrescenta SARIMA e validação cruzada | [PDF](docs/tp2_relatorio.pdf) · [HTML](docs/tp2_relatorio.html) |
 
 O relatório abaixo resume o TP2, que é a versão mais recente.
 
 ## Como Executar o Projeto
 
-O projeto é composto por notebooks Jupyter que correm localmente. Cada notebook deve ser executado dentro da sua pasta, porque lê os dados por caminho relativo.
+O projeto é composto por notebooks Jupyter que correm localmente. Os notebooks leem os dados de `data/` por caminho relativo à pasta `notebooks/`.
 
 **Requisitos:** Python 3.9 ou superior e os pacotes de [`requirements.txt`](requirements.txt).
 
@@ -81,8 +88,8 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 
-cd MP_TP2_G2
-jupyter notebook MP_TP2_G2.ipynb
+cd notebooks
+jupyter notebook tp2.ipynb
 ```
 
 ### Linux / macOS
@@ -95,8 +102,8 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-cd MP_TP2_G2
-jupyter notebook MP_TP2_G2.ipynb
+cd notebooks
+jupyter notebook tp2.ipynb
 ```
 
 O TP2 foi executado com Python 3.9.6, numpy 2.0.2, pandas 2.3.3, scipy 1.13.1, statsmodels 0.14.6 e matplotlib 3.9.4. A validação cruzada demorou cerca de 5 minutos em paralelo; sem suporte para `fork` (Windows) corre em sequência e demora mais.
@@ -107,7 +114,7 @@ Caracterizar a série diária das admissões hospitalares, comparar métodos de 
 
 ## Introdução
 
-O ficheiro `dados_MP_202627.xlsx` tem informação diária sobre admissões em seis hospitais de uma cidade, meteorologia e poluição. São usadas 2922 observações, de 01/01/2009 a 31/12/2016, e as admissões do hospital 2.
+O ficheiro `dados_mp_202627.xlsx` tem informação diária sobre admissões em seis hospitais de uma cidade, meteorologia e poluição. São usadas 2922 observações, de 01/01/2009 a 31/12/2016, e as admissões do hospital 2.
 
 | Variável | Descrição |
 | --- | --- |
