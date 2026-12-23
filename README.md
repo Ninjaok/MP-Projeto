@@ -260,6 +260,8 @@ O histograma não tem a forma de uma distribuição unimodal: tem dois "montes",
   </tr>
 </table>
 
+📊 Valores: [admissões por dia da semana e por mês](docs/informacoes_tecnicas.md#admissões-por-dia-da-semana-e-por-mês)
+
 ### 3.2 Indique e caracterize a presença de outliers nos dados.
 
 Os outliers foram identificados pela regra do boxplot: valores abaixo de Q1 − 1,5·IQ ou acima de Q3 + 1,5·IQ, e outliers extremos com 3·IQ.

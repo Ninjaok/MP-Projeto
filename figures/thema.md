@@ -85,7 +85,7 @@ A direção do vento é circular e fica como rosa dos ventos.
 
 ## Dia da semana, mês, cronograma e correlograma
 
-Um gráfico por ficheiro, com título centrado e estatísticas por baixo. No README, cada par fica numa tabela de duas linhas e uma coluna.
+Um gráfico por ficheiro, com título centrado. O cronograma e o correlograma têm estatísticas por baixo; os do dia da semana e do mês têm só a legenda. No README, cada par fica numa tabela de duas linhas e uma coluna.
 
 - `03_dia_semana` e `03_mes`: boxplots lado a lado, sem violino, com média (losango) e linha tracejada da média global. Verde nos dias úteis e nos meses; laranja no fim de semana.
 - `04_cronograma_completo` e `04_cronograma_2015`: série em verde e média móvel em `#191919`, com a legenda por baixo.

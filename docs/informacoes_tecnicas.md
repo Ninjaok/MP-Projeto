@@ -1077,3 +1077,32 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | Média zero | aproximadamente 0 | — |
 | Ausência de autocorrelação | rejeitada | Ljung-Box (\(L=2m=14\)) |
 | Normalidade | rejeitada | Jarque-Bera |
+
+## Admissões por dia da semana e por mês
+
+Valores das figuras `03_dia_semana` e `03_mes`. Média global: 34,6.
+
+| Dia | Média | Mediana | Desvio padrão | Mín | Máx |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| seg | 41,6 | 42 | 11,0 | 13 | 72 |
+| ter | 42,4 | 43 | 10,7 | 12 | 76 |
+| qua | 39,5 | 40 | 10,1 | 11 | 66 |
+| qui | 39,0 | 40 | 10,8 | 13 | 67 |
+| sex | 38,3 | 39 | 10,8 | 12 | 70 |
+| sáb | 20,1 | 19 | 5,9 | 9 | 52 |
+| dom | 21,3 | 20 | 6,0 | 9 | 60 |
+
+| Mês | Média | Mediana | Desvio padrão | Mín | Máx |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| jan | 43,2 | 45 | 12,8 | 17 | 70 |
+| fev | 42,5 | 46 | 13,5 | 14 | 76 |
+| mar | 38,3 | 40 | 12,6 | 15 | 68 |
+| abr | 34,3 | 36 | 12,8 | 14 | 66 |
+| mai | 32,2 | 30 | 12,4 | 12 | 58 |
+| jun | 30,4 | 31 | 11,5 | 10 | 64 |
+| jul | 31,9 | 34 | 11,6 | 10 | 62 |
+| ago | 26,3 | 27 | 9,5 | 9 | 52 |
+| set | 30,9 | 32 | 11,3 | 9 | 60 |
+| out | 32,9 | 34 | 12,1 | 10 | 58 |
+| nov | 35,5 | 37,5 | 12,9 | 11 | 72 |
+| dez | 37,1 | 38,5 | 12,6 | 12 | 66 |
