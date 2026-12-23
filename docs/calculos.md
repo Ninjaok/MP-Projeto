@@ -12,9 +12,7 @@ Se os nomes estiverem trocados, a verdadeira média deve ficar perto do ponto m�
 
 Fórmula [F01](formulas.md#f01-interpolação-linear).
 
-O PM2.5 está contido no PM10, logo PM2.5 ≤ PM10. A condição falha em 13 dias. Para um dia omisso $t$ entre os dias válidos $a < t < b$:
-
-
+O PM2.5 está contido no PM10, logo PM2.5 ≤ PM10. A condição falha em 13 dias. Nesses 13 dias, os dois valores são substituídos por interpolação linear entre os dias válidos vizinhos.
 
 ## Estatísticas das admissões
 
