@@ -137,6 +137,8 @@ A divisão dos dados usa como treino o período até 21/12/2016 e como teste os 
 
 As tabelas com os valores estão em [`docs/informacoes_tecnicas.md`](docs/informacoes_tecnicas.md#tabelas-de-resultados) as fórmulas em [`docs/formulas.md`](docs/formulas.md), as contas em [`docs/calculos.md`](docs/calculos.md) e as demonstrações em [`docs/provas_matematicas.md`](docs/provas_matematicas.md).
 
+As figuras também estão reunidas por parte e ponto em [`docs/figuras/`](docs/figuras/README.md).
+
 Segue a estrutura do TP3 (pontos 1 a 15): os pontos 1 a 12 são os do TP2 e os pontos 13 a 15 estão por resolver.
 
 ## TP3 · 1ª Parte - Pré-processamento dos dados
