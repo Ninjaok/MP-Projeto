@@ -10,7 +10,7 @@
 **Faculdade:** [ISEL - Instituto Superior de Engenharia de Lisboa](https://www.isel.pt/)  
 **Repositório:** [MP-Projeto](https://github.com/Ninjaok/MP-Projeto)  
 **Curso:** [Mestrado em Matemática Aplicada para a Indústria](https://www.isel.pt/curso/mestrado/mestrado-em-matematica-aplicada-para-industria)  
-**Unidade Curricular:** Métodos de Previsão  
+**Unidade Curricular:** [Métodos de Previsão](https://www.isel.pt/sites/default/files/FUC_202526_4237.pdf)  
 **Professor:** [Ana Alexandra Martins](https://www.isel.pt/docentes/ana-alexandra-antunes-figueiredo-martins)  
 **Ano letivo:** 2026/2027  
 
@@ -45,21 +45,7 @@ Palavras-chave: Time Series; Forecasting; STL Decomposition; Exponential Smoothi
 
 ## Descrição
 
-Este repositório reúne os trabalhos práticos de Métodos de Previsão do Grupo 2, guardados como modelos antigos de referência. O tema é a previsão do número diário de admissões num hospital (`Hospital Admission_2`), com dados de 2009 a 2016.
-
-| Pasta | Conteúdo |
-| --- | --- |
-| [`docs/`](docs) | Relatórios em PDF e HTML: [`tp1/`](docs/tp1) e [`tp2/`](docs/tp2) |
-| [`notebooks/`](notebooks) | Código: [`tp1.ipynb`](notebooks/tp1.ipynb) e [`tp2.ipynb`](notebooks/tp2.ipynb) |
-| [`data/`](data) | [`dados_mp_202627.xlsx`](data/dados_mp_202627.xlsx), usado pelos dois notebooks |
-| [`figures/`](figures) | Figuras deste relatório, extraídas do notebook do TP2 |
-
-| Trabalho | Conteúdo | Relatórios |
-| --- | --- | --- |
-| TP1 | Pontos 1 a 10 | [PDF](docs/tp1/tp1_relatorio.pdf) · [PDF, formato 2](docs/tp1/tp1_relatorio_formato2.pdf) · [HTML](docs/tp1/tp1_relatorio.html) |
-| TP2 | Pontos 1 a 12: revê o TP1 e acrescenta SARIMA e validação cruzada | [PDF](docs/tp2/tp2_relatorio.pdf) · [HTML](docs/tp2/tp2_relatorio.html) |
-
-O relatório abaixo resume o TP2, que é a versão mais recente.
+Este repositório reúne os trabalhos práticos de Métodos de Previsão, guardados como modelos antigos de referência. O tema é a previsão do número diário de admissões num hospital (`Hospital Admission_2`), com dados de 2009 a 2016.
 
 ## Como Executar o Projeto
 
@@ -110,7 +96,11 @@ O TP2 foi executado com Python 3.9.6, numpy 2.0.2, pandas 2.3.3, scipy 1.13.1, s
 
 ## Objetivo
 
-Caracterizar a série diária das admissões hospitalares, comparar métodos de previsão (simples, alisamento exponencial e SARIMA) e identificar o mais adequado para prever 10 dias.
+O objetivo do projeto de Métodos de Previsão é utilizar as competências adquiridas na sala de aula num projeto prático: prever o número de admissões num hospital.
+
+- **Primeiro projeto (TP1):** preparar e analisar os dados e prever com métodos simples e de alisamento exponencial.
+- **Segundo projeto (TP2):** acrescentar modelos ARIMA/SARIMA e validação cruzada.
+- **Terceiro projeto (TP3):** acrescentar modelos de regressão dinâmica e recomendar o modelo final.
 
 ## Introdução
 
@@ -140,14 +130,55 @@ A divisão dos dados usa como treino o período até 21/12/2016 e como teste os 
 
 As admissões variam entre 9 e 76, com média 34,6 e mediana 35.
 
-<p align="center"><img src="figures/01_histogramas.png" alt="Histogramas das variáveis" width="100%"></p>
-<p align="center"><img src="figures/02_rosa_dos_ventos.png" alt="Rosa dos ventos da direção do vento" width="50%"></p>
+<table>
+  <tr>
+    <td width="33%" valign="top"><img src="figures/boxplots/01_boxplot_no2.png" alt="Boxplot: NO2" width="100%"></td>
+    <td width="33%" valign="top"><img src="figures/boxplots/01_boxplot_pm10.png" alt="Boxplot: PM10" width="100%"></td>
+    <td width="33%" valign="top"><img src="figures/boxplots/01_boxplot_pm25.png" alt="Boxplot: PM2.5" width="100%"></td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><img src="figures/boxplots/01_boxplot_temperatura_minima.png" alt="Boxplot: temperatura mínima" width="100%"></td>
+    <td width="33%" valign="top"><img src="figures/boxplots/01_boxplot_temperatura_media.png" alt="Boxplot: temperatura média" width="100%"></td>
+    <td width="33%" valign="top"><img src="figures/boxplots/01_boxplot_temperatura_maxima.png" alt="Boxplot: temperatura máxima" width="100%"></td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><img src="figures/boxplots/01_boxplot_humidade.png" alt="Boxplot: humidade relativa" width="100%"></td>
+    <td width="33%" valign="top"><img src="figures/boxplots/01_boxplot_pressao.png" alt="Boxplot: pressão à superfície" width="100%"></td>
+    <td width="33%" valign="top"><img src="figures/boxplots/01_boxplot_vento.png" alt="Boxplot: velocidade do vento" width="100%"></td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><img src="figures/boxplots/01_boxplot_admissoes.png" alt="Boxplot: admissões diárias" width="100%"></td>
+    <td width="33%" valign="top"><img src="figures/02_rosa_dos_ventos.png" alt="Rosa dos ventos da direção do vento" width="100%"></td>
+    <td width="33%"></td>
+  </tr>
+</table>
 
 Nos dias úteis a mediana está entre 39 e 43 admissões; ao fim de semana cai para cerca de 20. No inverno há mais admissões (mediana de 46 em fevereiro) do que no verão (27 em agosto).
 
-<p align="center"><img src="figures/03_dia_semana_mes.png" alt="Admissões por dia da semana e por mês" width="100%"></p>
-<p align="center"><img src="figures/04_cronograma.png" alt="Cronograma das admissões diárias" width="100%"></p>
-<p align="center"><img src="figures/05_correlograma.png" alt="Correlograma até 49 e até 730 dias" width="100%"></p>
+<table>
+  <tr>
+    <td><img src="figures/03_dia_semana.png" alt="Admissões por dia da semana" width="100%"></td>
+  </tr>
+  <tr>
+    <td><img src="figures/03_mes.png" alt="Admissões por mês" width="100%"></td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td><img src="figures/04_cronograma_completo.png" alt="Cronograma de 2009 a 2016" width="100%"></td>
+  </tr>
+  <tr>
+    <td><img src="figures/04_cronograma_2015.png" alt="Cronograma de janeiro a março de 2015" width="100%"></td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td><img src="figures/05_correlograma_49.png" alt="Correlograma até 49 dias" width="100%"></td>
+  </tr>
+  <tr>
+    <td><img src="figures/05_correlograma_730.png" alt="Correlograma até 730 dias" width="100%"></td>
+  </tr>
+</table>
 
 - **Tendência:** não há tendência de longo prazo; há uma descida entre meados de 2013 e o fim de 2014.
 - **Sazonalidade:** semanal (r₇ = 0,75) e anual.
