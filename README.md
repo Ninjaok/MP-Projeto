@@ -117,8 +117,16 @@ O objetivo do projeto de Métodos de Previsão é utilizar as competências adqu
 O ficheiro `dados_mp_202627.xlsx` tem informação diária sobre admissões em seis hospitais de uma cidade, meteorologia e poluição. São usadas 2922 observações, de 01/01/2009 a 31/12/2016, e as admissões do hospital 2.
 
 | Variável | Descrição |
-
-📊 Valores: [tabela 1](docs/informacoes_tecnicas.md#tabela-1)
+| --- | --- |
+| `date`, `day_of_week`, `day_of_year`, `is_weekend` | Calendário (0 = segunda-feira) |
+| `NO2` | Dióxido de azoto, média diária (µg/m³) |
+| `PM10`, `PM2.5` | Partículas, média diária (µg/m³) |
+| `Minimum / Maximum / Mean Temperature` | Temperatura diária (°C) |
+| `Relative Humidity` | Humidade relativa média (%) |
+| `Surface Pressure` | Pressão à superfície (hPa) |
+| `wind_speed_10m_mean` | Velocidade média do vento a 10 m (m/s) |
+| `wind_dir_10m_mean` | Direção média do vento a 10 m (°) |
+| `Hospital Admission_1` a `_6` | Admissões diárias em cada hospital |
 
 A divisão dos dados usa como treino o período até 21/12/2016 e como teste os 10 dias de 22/12/2016 a 31/12/2016.
 
@@ -136,7 +144,7 @@ As tabelas com os valores estão em [`docs/informacoes_tecnicas.md`](docs/inform
 
 **Outras transformações.** Não são precisos ajustes de calendário, *per capita* ou de inflação (MP3, slides 3 a 5). Os dados são contagens diárias de um só hospital, sem valores monetários nem população de referência, e a diferença entre dias úteis e fins de semana é tratada como sazonalidade (pontos 4 e 6).
 
-📊 Valores: [tabela 2](docs/informacoes_tecnicas.md#tabela-2) · [tabela 3](docs/informacoes_tecnicas.md#tabela-3) · [tabela 4](docs/informacoes_tecnicas.md#tabela-4)
+📊 Valores: [tabela 1](docs/informacoes_tecnicas.md#tabela-1) · [tabela 2](docs/informacoes_tecnicas.md#tabela-2) · [tabela 3](docs/informacoes_tecnicas.md#tabela-3)
 
 #### Correção das concentrações de partículas (PM10 e PM2.5)
 
@@ -152,7 +160,7 @@ A interpolação linear é adequada neste caso porque:
 
 Como limitação, a interpolação assume uma variação gradual entre dias consecutivos e pode suavizar eventuais picos reais nos dias corrigidos. Dado o número reduzido de casos, este efeito é desprezável. A série alvo (admissões hospitalares) não é afetada por esta correção.
 
-📊 Valores: [tabela 5](docs/informacoes_tecnicas.md#tabela-5)
+📊 Valores: [tabela 4](docs/informacoes_tecnicas.md#tabela-4)
 
 ### 2. Verifique se existem dados omissos e, em caso afirmativo, preencha os valores em falta.
 
@@ -163,7 +171,7 @@ Fizeram-se as duas verificações do exemplo de Melbourne das aulas (MP3):
 
 Os únicos valores omissos são, por isso, os 13 pares PM10/PM2.5 que a Q1 marcou como omissos por serem fisicamente impossíveis (PM2.5 > PM10). Foram preenchidos por interpolação linear e, depois disso, não resta nenhum valor em falta. A série alvo (admissões) está completa e não precisou de preenchimento.
 
-📊 Valores: [tabela 6](docs/informacoes_tecnicas.md#tabela-6)
+📊 Valores: [tabela 5](docs/informacoes_tecnicas.md#tabela-5)
 
 ## TP2 · 2ª Parte - Análise e caracterização da série alvo
 
@@ -233,7 +241,7 @@ O histograma não tem a forma de uma distribuição unimodal: tem dois "montes",
   </tr>
 </table>
 
-📊 Valores: [tabela 7](docs/informacoes_tecnicas.md#tabela-7)
+📊 Valores: [tabela 6](docs/informacoes_tecnicas.md#tabela-6)
 
 #### Admissões por dia da semana e por mês
 
@@ -272,7 +280,7 @@ Por serem valores plausíveis e com explicação sazonal, estes outliers não fo
 
 <p align="center"><img src="figures/03_outliers_variaveis.png" alt="Outliers das variáveis explicativas ao longo do tempo" width="100%"></p>
 
-📊 Valores: [tabela 8](docs/informacoes_tecnicas.md#tabela-8)
+📊 Valores: [tabela 7](docs/informacoes_tecnicas.md#tabela-7)
 
 ### 4. Obtenha o cronograma e o correlograma da série e a partir destes gráficos, caracterize, justificando, a série no que diz respeito à tendência, sazonalidade e variância.
 
@@ -312,7 +320,7 @@ Uma variância que cresce com o nível sugere uma estrutura multiplicativa (pont
 
 <p align="center"><img src="figures/05_sazonal_e_variancia.png" alt="Gráfico sazonal e variância móvel" width="100%"></p>
 
-📊 Valores: [tabela 9](docs/informacoes_tecnicas.md#tabela-9)
+📊 Valores: [tabela 8](docs/informacoes_tecnicas.md#tabela-8)
 
 ### 5. A série é estacionária? Justifique.
 
@@ -354,13 +362,13 @@ Mesmo assim, apresentam-se as decomposições **aditivas**, como aproximação, 
 
 **Comparação.** Os métodos contam a mesma história: o nível da série sobe no inverno e desce no verão, cai em 2013 e 2014 e recupera depois, há bastante mais admissões nos dias úteis do que ao fim de semana, e o resíduo fica à volta de zero. A clássica usa um único padrão semanal e não calcula a tendência nas pontas da série; a STL calcula-a em todos os dias; a MSTL separa ainda o ciclo anual da tendência. Como os métodos apontam para os mesmos dias fora do normal, esses dias estão mesmo nos dados e não são um efeito do método. Serão analisados no ponto 7.
 
-📊 Valores: [tabela 10](docs/informacoes_tecnicas.md#tabela-10)
+📊 Valores: [tabela 9](docs/informacoes_tecnicas.md#tabela-9)
 
 <p align="center"><img src="figures/06_decomposicao_classica.png" alt="Decomposição clássica" width="100%"></p>
 
 <p align="center"><img src="figures/06_decomposicao_stl.png" alt="Decomposição STL" width="100%"></p>
 
-📊 Valores: [tabela 11](docs/informacoes_tecnicas.md#tabela-11) · [tabela 12](docs/informacoes_tecnicas.md#tabela-12) · [tabela 13](docs/informacoes_tecnicas.md#tabela-13)
+📊 Valores: [tabela 10](docs/informacoes_tecnicas.md#tabela-10) · [tabela 11](docs/informacoes_tecnicas.md#tabela-11) · [tabela 12](docs/informacoes_tecnicas.md#tabela-12)
 
 <p align="center"><img src="figures/06_decomposicao_mstl.png" alt="Decomposição MSTL" width="100%"></p>
 
@@ -384,11 +392,11 @@ Mesmo assim, apresentam-se as decomposições **aditivas**, como aproximação, 
 
 <p align="center"><img src="figures/06_residuos_decomposicoes.png" alt="Resíduos das decomposições" width="100%"></p>
 
-📊 Valores: [tabela 14](docs/informacoes_tecnicas.md#tabela-14)
+📊 Valores: [tabela 13](docs/informacoes_tecnicas.md#tabela-13)
 
 <p align="center"><img src="figures/06_outliers_stl.png" alt="Resíduo da STL com os outliers assinalados" width="100%"></p>
 
-📊 Valores: [tabela 15](docs/informacoes_tecnicas.md#tabela-15) · [tabela 16](docs/informacoes_tecnicas.md#tabela-16) · [tabela 17](docs/informacoes_tecnicas.md#tabela-17) · [tabela 18](docs/informacoes_tecnicas.md#tabela-18) · [tabela 19](docs/informacoes_tecnicas.md#tabela-19) · [tabela 20](docs/informacoes_tecnicas.md#tabela-20)
+📊 Valores: [tabela 14](docs/informacoes_tecnicas.md#tabela-14) · [tabela 15](docs/informacoes_tecnicas.md#tabela-15) · [tabela 16](docs/informacoes_tecnicas.md#tabela-16) · [tabela 17](docs/informacoes_tecnicas.md#tabela-17) · [tabela 18](docs/informacoes_tecnicas.md#tabela-18) · [tabela 19](docs/informacoes_tecnicas.md#tabela-19)
 
 ## TP2 · 3ª Parte - Previsão do número de admissões
 Comece por dividir os dados: Considere para teste os últimos dez dias, entre 22/12/2016 e 31/12/2016, inclusive. As restantes observações constituem a série de treino.
@@ -404,7 +412,7 @@ Nenhum dos 24 dias cai no teste, pelo que o conjunto de teste é igual nas duas 
 
 <p align="center"><img src="figures/07_treino_corrigido.png" alt="Série de treino corrigida" width="100%"></p>
 
-📊 Valores: [tabela 21](docs/informacoes_tecnicas.md#tabela-21)
+📊 Valores: [tabela 20](docs/informacoes_tecnicas.md#tabela-20)
 
 ### 8. Utilize um (ou mais) método(s) simples de previsão que considere adequado(s) para efetuar previsões para o conjunto de teste.
 
@@ -412,7 +420,7 @@ Usaram-se quatro métodos simples de referência (*benchmarks*): média, naïve,
 
 No conjunto de teste (tabela abaixo), o **naïve sazonal** é claramente o melhor (RMSE 8,933; MAPE 17,3%): copia a última semana do treino e acerta o padrão dias úteis/fim de semana. O **naïve** e a **deriva** falham (MAPE ≈ 54%), porque projetam a última observação (uma quarta-feira de pico, 66 admissões) sobre toda a janela, incluindo os fins de semana. A deriva acrescenta apenas um declive quase nulo (≈ 0,012/dia, coerente com a ausência de tendência) e fica praticamente igual ao naïve: no gráfico, as duas linhas sobrepõem-se. A **média** (34,65) ignora a sazonalidade, fica a meio do caminho e subestima os dias úteis (ME +10,45).
 
-📊 Valores: [tabela 22](docs/informacoes_tecnicas.md#tabela-22)
+📊 Valores: [tabela 21](docs/informacoes_tecnicas.md#tabela-21)
 
 <p align="center"><img src="figures/07_metodos_simples.png" alt="Métodos simples" width="100%"></p>
 
@@ -422,11 +430,11 @@ Os resíduos do naïve sazonal não são ruído branco (Ljung-Box com $L=14$: $Q
 
 <p align="center"><img src="figures/07_naive_intervalo.png" alt="Naïve sazonal com intervalo de previsão" width="100%"></p>
 
-📊 Valores: [tabela 23](docs/informacoes_tecnicas.md#tabela-23)
+📊 Valores: [tabela 22](docs/informacoes_tecnicas.md#tabela-22)
 
 **Percurso do naïve (ilustração).** A tabela seguinte aplica a equação do naïve, $\hat y_t = y_{t-1}$, passo a passo com os valores reais do teste: em cada dia, a previsão é o valor real do dia anterior, pelo que o "percurso" anda sempre um dia atrasado em relação ao observado. É só uma ilustração do mecanismo e não entra na avaliação: usa os valores do teste (é uma previsão a 1 passo, com a origem a avançar) e não é comparável com os métodos avaliados, que preveem os 10 dias a partir de 21/12 só com o treino. O naïve avaliado repete 66 durante os 10 dias.
 
-📊 Valores: [tabela 24](docs/informacoes_tecnicas.md#tabela-24)
+📊 Valores: [tabela 23](docs/informacoes_tecnicas.md#tabela-23)
 
 ### 9. Utilize um (ou mais) método(s) de alisamento exponencial que considere adequado(s) para efetuar previsões para o conjunto de teste.
 
@@ -469,7 +477,7 @@ Para o período de teste (22 a 31 de dezembro de 2016), o efeito mais importante
 
 A comparação quantitativa das variantes no teste é apresentada no ponto 10, juntamente com os métodos simples do ponto 8.
 
-📊 Valores: [tabela 25](docs/informacoes_tecnicas.md#tabela-25)
+📊 Valores: [tabela 24](docs/informacoes_tecnicas.md#tabela-24)
 
 <p align="center"><img src="figures/08_alisamento_exponencial.png" alt="Alisamento exponencial" width="100%"></p>
 
@@ -488,7 +496,7 @@ A comparação quantitativa das variantes no teste é apresentada no ponto 10, j
 - **segunda-feira 26/12** (prevê 55,4, observam-se 38): nesse dia houve tolerância de ponto na função pública ([Jornal Económico, 26/12/2016](https://jornaleconomico.sapo.pt/?p=185986)), e as admissões ficaram baixas como num feriado, mas o modelo, que só conhece o padrão semanal, espera uma segunda-feira normal;
 - **sábado 31/12** (prevê 28,3, observam-se 39): véspera de Ano Novo, um fim de semana invulgarmente movimentado.
 
-📊 Valores: [tabela 26](docs/informacoes_tecnicas.md#tabela-26) · [tabela 27](docs/informacoes_tecnicas.md#tabela-27)
+📊 Valores: [tabela 25](docs/informacoes_tecnicas.md#tabela-25) · [tabela 26](docs/informacoes_tecnicas.md#tabela-26)
 
 <p align="center"><img src="figures/09_previsoes_teste.png" alt="Melhores previsões contra o observado" width="100%"></p>
 
@@ -500,7 +508,7 @@ A verificação usa dois testes:
 - **Teste de Ljung-Box:** verifica se existe autocorrelação conjunta dos resíduos até ao desfasamento (*lag*) definido, $L = 2m = 14$ (MP5, slide 21). A hipótese nula é a ausência de autocorrelação; `model_df` = 3 desconta os três parâmetros de alisamento estimados.
 - **Teste de Jarque-Bera:** verifica se a distribuição dos resíduos é compatível com uma distribuição normal, usando a assimetria (*skewness*) e a curtose (*kurtosis*).
 
-📊 Valores: [tabela 28](docs/informacoes_tecnicas.md#tabela-28)
+📊 Valores: [tabela 27](docs/informacoes_tecnicas.md#tabela-27)
 
 **Leitura.** Os resíduos não são ruído branco, mas isso não invalida a escolha entre os métodos pedidos:
 - A sazonalidade semanal foi quase toda removida: a autocorrelação no *lag* 7 cai de 0,75 (série) para 0,08 (resíduos). O que resta são autocorrelações pequenas que, com $T\approx 2900$, ficam fora da banda $\pm 1{,}96/\sqrt{T}\approx\pm 0{,}036$; o Ljung-Box, muito potente com tantas observações, rejeita por um efeito prático reduzido.
@@ -522,13 +530,13 @@ A escolha segue o procedimento de Box-Jenkins e usa apenas o conjunto de treino.
 
 <p align="center"><img src="figures/10_acf_pacf_treino.png" alt="Série de treino, ACF e PACF" width="100%"></p>
 
-📊 Valores: [tabela 29](docs/informacoes_tecnicas.md#tabela-29) · [tabela 30](docs/informacoes_tecnicas.md#tabela-30)
+📊 Valores: [tabela 28](docs/informacoes_tecnicas.md#tabela-28) · [tabela 29](docs/informacoes_tecnicas.md#tabela-29)
 
 **Cronograma, ACF e PACF do treino.** A série oscila em torno de cerca de 35 admissões por dia, sem tendência, mas com uma quebra de nível em 2013 e 2014: as médias anuais foram 27,7 e 30,0, contra cerca de 37 até 2012 e 35,5 em 2015 e 2016. A ACF decai devagar e mantém picos nos múltiplos de 7, o que indica sazonalidade semanal e afasta a estacionariedade.
 
 **Variância.** O desvio padrão acompanha o nível. Nos dias úteis a média ronda 38 a 43 e o desvio padrão 10 a 11; ao fim de semana a média ronda 20 a 21 e o desvio padrão é 5,7. O quociente desvio padrão/média é quase constante (0,24 a 0,29): o desvio padrão é proporcional ao nível e, por isso, a variância é proporcional ao quadrado do nível, o que justifica testar o logaritmo (ponto 4 abaixo).
 
-📊 Valores: [tabela 31](docs/informacoes_tecnicas.md#tabela-31)
+📊 Valores: [tabela 30](docs/informacoes_tecnicas.md#tabela-30)
 
 **Raiz unitária e escolha de $d$ e $D$.** Na série original os testes contradizem-se. O ADF sequencial rejeita a raiz unitária logo no primeiro passo (ADF-3: valor-p = 0,036) e confirma no segundo (ADF-2: 0,005), enquanto o KPSS rejeita a estacionariedade (estatística 2,06, acima do valor crítico de 1%, 0,739). A ressalva do slide 30 da Pasta 10 aplica-se aqui: a sazonalidade semanal forte e a quebra de nível de 2013-2014 podem distorcer os dois testes. Os valores-p do KPSS aparecem limitados a 0,01 e 0,10 porque a tabela de referência do `statsmodels` não vai além desses valores.
 
@@ -539,17 +547,17 @@ Opta-se por $d=0$ e $D=1$:
 
 <p align="center"><img src="figures/10_acf_pacf_diferenciada.png" alt="ACF e PACF com diferenciação sazonal" width="100%"></p>
 
-📊 Valores: [tabela 32](docs/informacoes_tecnicas.md#tabela-32) · [tabela 33](docs/informacoes_tecnicas.md#tabela-33)
+📊 Valores: [tabela 31](docs/informacoes_tecnicas.md#tabela-31) · [tabela 32](docs/informacoes_tecnicas.md#tabela-32)
 
 **Identificação das ordens.** Na ACF de ∇₇Yt há um único pico sazonal, no *lag* 7 (-0,43); nos múltiplos seguintes os valores são desprezáveis (14: -0,02; 21: -0,02; 28: -0,00). A PACF nos múltiplos de 7 decai devagar (-0,42; -0,25; -0,20; -0,16; -0,11; ...) em vez de cortar. Este par (ACF corta, PACF decai) indica uma componente de média móvel sazonal, $Q=1$. Um termo autorregressivo sazonal ($P=1$) ficou como alternativa a testar, por causa da PACF.
 
 Nos *lags* regulares há apenas um valor claro em $k=1$ (0,18 na ACF e na PACF) e correlações pequenas depois. Com 2905 observações a banda de Bartlett é de apenas ±0,036, pelo que valores pequenos, mas fora da banda, são esperados e têm pouco significado prático. Considerou-se por isso $p, q \in \{0, 1, 2\}$ e $P, Q \in \{0, 1\}$, uma grelha de 36 candidatos, todos com $(d, D) = (0, 1)$.
 
-📊 Valores: [tabela 34](docs/informacoes_tecnicas.md#tabela-34)
+📊 Valores: [tabela 33](docs/informacoes_tecnicas.md#tabela-33)
 
 **Transformação logarítmica.** Na escala original o desvio padrão de ∇₇Yt é 9,57 nos dias úteis e 5,59 ao fim de semana. No logaritmo passa a 0,262 e 0,267: a dispersão fica igual nos dois grupos. O logaritmo corrige, portanto, o problema de variância descrito acima e foi avaliado a par da escala original. Na Q9 o Holt-Winters sobre ln(Yt) piorou no teste (RMSE 9,013 contra 7,293), mas aqui a decisão faz-se no treino, com critérios de informação e diagnóstico dos resíduos, e não pelo erro em dez dias.
 
-📊 Valores: [tabela 35](docs/informacoes_tecnicas.md#tabela-35) · [tabela 36](docs/informacoes_tecnicas.md#tabela-36)
+📊 Valores: [tabela 34](docs/informacoes_tecnicas.md#tabela-34) · [tabela 35](docs/informacoes_tecnicas.md#tabela-35)
 
 **Comparação dos candidatos.** Foram estimados os 36 modelos em cada escala, e a otimização convergiu em todos os 72. Como todos partilham $(d, D) = (0, 1)$, o AIC, o AICc e o BIC são comparáveis entre eles (slide 35 da Pasta 10).
 
@@ -562,7 +570,7 @@ Nos *lags* regulares há apenas um valor claro em $k=1$ (0,18 na ACF e na PACF) 
 
 Fica escolhido o SARIMA(1,0,2)(1,1,1)₇ em ln(Yt): tem o menor AIC, AICc e BIC das duas escalas (com o jacobiano incluído) e resíduos sem autocorrelação.
 
-📊 Valores: [tabela 37](docs/informacoes_tecnicas.md#tabela-37)
+📊 Valores: [tabela 36](docs/informacoes_tecnicas.md#tabela-36)
 
 **Modelo estimado.** Com a convenção do `statsmodels` (polinómios MA com sinal $+$), o modelo é
 
@@ -578,11 +586,11 @@ Na convenção do Formulário da UC, com sinal $-$ nos polinómios MA, os coefic
 
 <p align="center"><img src="figures/11_residuos_sarima.png" alt="Diagnóstico dos resíduos do SARIMA" width="100%"></p>
 
-📊 Valores: [tabela 38](docs/informacoes_tecnicas.md#tabela-38) · [tabela 39](docs/informacoes_tecnicas.md#tabela-39)
+📊 Valores: [tabela 37](docs/informacoes_tecnicas.md#tabela-37) · [tabela 38](docs/informacoes_tecnicas.md#tabela-38)
 
 **Diagnóstico dos resíduos.** Os resíduos são as inovações em ln(Yt), sem as 7 primeiras, afetadas pela diferenciação sazonal.
 
-📊 Valores: [tabela 40](docs/informacoes_tecnicas.md#tabela-40)
+📊 Valores: [tabela 39](docs/informacoes_tecnicas.md#tabela-39)
 
 **Interpretação.** As propriedades essenciais do ruído branco verificam-se: média nula, variância estável e nenhuma autocorrelação (o valor da ACF no *lag* 14, 0,037, é praticamente igual ao limite da banda, ±0,036). Os resíduos não são normais: têm cauda pesada à esquerda, isto é, dias com muito menos admissões do que o previsto. Os 15 piores (tabela acima) são feriados em dias úteis (10 de junho, 15 de agosto, 5 de outubro, 25 de abril, 1 de maio, 1 de dezembro, Sexta-feira Santa, Corpo de Deus) e a véspera de Natal de 2015. Por isso os intervalos de previsão normais são aproximados e acrescentaram-se intervalos por *bootstrap* dos resíduos (Pasta 9, slide 8), que só são válidos porque os resíduos não têm autocorrelação nem variância instável.
 
@@ -590,13 +598,13 @@ Com 2905 observações o Jarque-Bera deteta desvios pequenos; aqui a assimetria 
 
 <p align="center"><img src="figures/12_previsoes_sarima.png" alt="Previsões do SARIMA" width="100%"></p>
 
-📊 Valores: [tabela 41](docs/informacoes_tecnicas.md#tabela-41)
+📊 Valores: [tabela 40](docs/informacoes_tecnicas.md#tabela-40)
 
 **Previsões e intervalos a 95%.** O modelo prevê $\ln Y_{T+h}$, com distribuição aproximadamente normal de média $\hat y_{T+h}$ e variância $\hat\sigma_h^2$ (que cresce com o horizonte). Ao reverter o logaritmo, $\exp(\hat y_{T+h})$ é a **mediana** de $Y_{T+h}$ e não a média: a média da lognormal é $\exp(\hat y_{T+h} + \hat\sigma_h^2/2)$. Usa-se a média, porque é ela que minimiza o erro quadrático e, por isso, o RMSE. Com $\hat\sigma_h$ entre 0,205 e 0,225, a correção sobe as previsões entre 2,1% e 2,6%. A fórmula do MP5 (slide 46), $e^{\hat y}(1 + \hat\sigma_h^2/2)$, é a aproximação de 1.ª ordem da mesma expressão e dá praticamente o mesmo resultado (diferença inferior a 0,1%). O intervalo normal é $\exp(\hat y_{T+h} \pm 1{,}96\,\hat\sigma_h)$. O intervalo por *bootstrap* soma ao valor previsto uma combinação dos erros futuros sorteados dos resíduos, com os pesos $\psi_j$ da representação MA(∞) do modelo (10 000 trajetórias).
 
 Nove dos dez valores observados ficam dentro dos dois intervalos. A exceção é 31/12 (sábado): observaram-se 39 admissões, acima do limite superior de 34,9 (normal) e de 33,3 (*bootstrap*). O intervalo por *bootstrap* é um pouco mais estreito (amplitude média de 36,2 contra 37,1) e, nos dez dias, os dois limites ficam abaixo dos do intervalo normal, o que se espera com resíduos de assimetria negativa.
 
-📊 Valores: [tabela 42](docs/informacoes_tecnicas.md#tabela-42) · [tabela 43](docs/informacoes_tecnicas.md#tabela-43)
+📊 Valores: [tabela 41](docs/informacoes_tecnicas.md#tabela-41) · [tabela 42](docs/informacoes_tecnicas.md#tabela-42)
 
 **Desempenho no conjunto de teste.** O SARIMA em ln(Yt) tem RMSE de 8,48, pior do que o Holt-Winters aditivo da Q10 (7,29). O mesmo modelo estimado na escala original tem 6,90 e é o melhor dos três. A seleção não se baseou nesta tabela, e a diferença não aparece no erro de ajustamento a um passo no treino, onde os três modelos estão praticamente empatados (6,72, 6,75 e 6,81).
 
@@ -612,7 +620,7 @@ A tabela dos erros diários mostra que o dia de maior erro, 26/12 (segunda-feira
 - **Dados.** O efeito dos feriados tem de ser estimado com os valores reais desses dias, pelo que este modelo usa o treino **original**, sem a correção dos outliers.
 - **Previsão.** O calendário é conhecido com antecedência, por isso pode entrar na previsão. Nos 10 dias do teste não há nenhum feriado em dia útil (25/12 é um domingo). A tolerância de ponto de 26/12/2016 não está no calendário do ponto 7, e acrescentá-la agora, depois de ver o erro desse dia, seria usar o teste na escolha do modelo.
 
-📊 Valores: [tabela 44](docs/informacoes_tecnicas.md#tabela-44) · [tabela 45](docs/informacoes_tecnicas.md#tabela-45) · [tabela 46](docs/informacoes_tecnicas.md#tabela-46)
+📊 Valores: [tabela 43](docs/informacoes_tecnicas.md#tabela-43) · [tabela 44](docs/informacoes_tecnicas.md#tabela-44) · [tabela 45](docs/informacoes_tecnicas.md#tabela-45)
 
 **Resultado da extensão.** Há 74 feriados em dias úteis entre 2009 e 2016, todos no treino, e os 18 outliers abaixo do esperado do ponto 7 estão todos no calendário. O coeficiente estimado é $\hat\beta = -0{,}693$ (erro padrão 0,017; $z = -40{,}6$): num feriado, as admissões ficam em $e^{\hat\beta} \approx 0{,}50$ das de um dia normal, isto é, em metade, praticamente o nível de um fim de semana. O diagnóstico dos resíduos melhora em todos os indicadores (primeira tabela acima):
 
@@ -635,7 +643,7 @@ No teste de 2016 o modelo com feriado não ganha: RMSE de 8,988, contra 8,479 do
 - **Parâmetros:** reestimados em cada origem; regista-se quantos ajustes não convergem. A ordem do SARIMA foi fixada com todo o treino, o que introduz uma ligeira dependência dos dados mais recentes na escolha da ordem, mas não nos parâmetros nem nas previsões.
 - **Limitação:** os valores corrigidos dos outliers foram calculados com a STL de todo o treino, pelo que, nas origens mais antigas, os 24 valores corrigidos usam alguma informação posterior à origem. O efeito é pequeno (24 dias em 2912) e não toca na avaliação, feita com os valores observados.
 
-📊 Valores: [tabela 47](docs/informacoes_tecnicas.md#tabela-47) · [tabela 48](docs/informacoes_tecnicas.md#tabela-48) · [tabela 49](docs/informacoes_tecnicas.md#tabela-49)
+📊 Valores: [tabela 46](docs/informacoes_tecnicas.md#tabela-46) · [tabela 47](docs/informacoes_tecnicas.md#tabela-47) · [tabela 48](docs/informacoes_tecnicas.md#tabela-48)
 
 **Resultados agregados.** Em todas as origens e horizontes, os dois métodos pedidos ficam praticamente empatados: RMSE de 7,109 no Holt-Winters aditivo e de 7,079 no SARIMA em ln(Yt), uma diferença de 0,4%. O mesmo acontece no MAE (5,23 e 5,19) e no MAPE (18,8% e 18,6%), e o SARIMA em escala original fica igual ao Holt-Winters (RMSE de 7,108). O SARIMA em ln com a variável de feriado destaca-se: RMSE de 6,220 (12,5% abaixo do Holt-Winters), MAE de 4,70 e MAPE de 16,2%. O naïve sazonal fica claramente atrás (RMSE de 8,562). Todos têm ME pequeno, entre −0,43 (SARIMA em ln, que sobrestima ligeiramente) e −0,08 (Holt-Winters). Dos 1032 ajustes com otimização (258 origens × 4 modelos), só um não convergiu, no SARIMA com feriado; sem essa origem, os resultados quase não mudam (RMSE de 7,113 no Holt-Winters, 7,080 no SARIMA em ln e 6,219 com feriado).
 
@@ -649,7 +657,7 @@ No teste de 2016 o modelo com feriado não ganha: RMSE de 8,988, contra 8,479 do
 
 <p align="center"><img src="figures/13_rmse_ao_longo.png" alt="RMSE ao longo do tempo" width="100%"></p>
 
-📊 Valores: [tabela 50](docs/informacoes_tecnicas.md#tabela-50)
+📊 Valores: [tabela 49](docs/informacoes_tecnicas.md#tabela-49)
 
 **Janelas de Natal e fim de ano.** A tabela mostra o RMSE em cada ano para a mesma janela do teste (22 a 31 de dezembro). A variação entre anos é muito maior do que a variação entre métodos: de 5,5 (2011) a 16,1 (2012) no SARIMA em ln. Na média das seis janelas, o Holt-Winters tem 10,29, o SARIMA em ln 10,44 e o SARIMA em escala original 9,94; nenhuma destas diferenças é grande face à dispersão entre anos. Os 8,48 contra 7,29 do teste de 2016 são, assim, um resultado dentro do que varia de ano para ano. O modelo com feriado tem a menor média (9,35) e é o melhor de 2012 a 2015, anos em que o dia de Natal calhou num dia útil; em 2011 e 2016 o Natal foi a um domingo, não há feriados na janela, e o modelo não tem vantagem (6,03 e 8,99).
 
@@ -662,12 +670,20 @@ O modelo que realmente melhora as previsões é o SARIMA em ln(Yt) com a variáv
 O TP1 cobre os pontos 1 a 10. O TP2 revê esses pontos e acrescenta os pontos 11 e 12.
 
 | Tema | TP1 | TP2 |
-
-📊 Valores: [tabela 51](docs/informacoes_tecnicas.md#tabela-51)
+| --- | --- | --- |
+| Valores em falta (ponto 2) | Indica que não há dados omissos | Verifica datas e colunas; os 13 pares PM10/PM2.5 são os únicos omissos |
+| Variância (ponto 4) | Comparação por dia da semana | Junta o desvio padrão móvel (correlação de 0,78 com a média) e o gráfico sazonal |
+| Modelo de decomposição (ponto 6) | Aditivo | Mostra que os dados favorecem o multiplicativo e usa o aditivo como aproximação |
+| STL (ponto 6) | O padrão semanal varia ligeiramente de ano para ano (resíduo com desvio padrão 6,49) | Sazonalidade periódica de grau 0, padrão constante (6,51) |
+| MSTL | Só como verificação dos outliers | Apresentada também como decomposição |
+| Outliers no resíduo da STL (ponto 7) | 61 | 62 |
+| Correção dos outliers | Não são corrigidos | Os 24 comuns são corrigidos no treino |
+| Intervalos de previsão | Sem secção própria | Naïve sazonal e SARIMA (normal e *bootstrap*) |
+| SARIMA e validação cruzada | Não incluídos | Pontos 11 e 12 |
 
 ### Resultados do TP1 no conjunto de teste
 
-📊 Valores: [tabela 52](docs/informacoes_tecnicas.md#tabela-52)
+📊 Valores: [tabela 50](docs/informacoes_tecnicas.md#tabela-50)
 
 O método selecionado no TP1 foi o **Holt-Winters aditivo** (m = 7), o mesmo do TP2.
 
@@ -687,7 +703,7 @@ No entanto, é necessário confirmar com quem forneceu os dados a causa da incon
 
 De resto, não parece haver necessidade de efetuar nenhumas transformações ou correções nos dados iniciais.
 
-📊 Valores: [tabela 53](docs/informacoes_tecnicas.md#tabela-53) · [tabela 54](docs/informacoes_tecnicas.md#tabela-54) · [tabela 55](docs/informacoes_tecnicas.md#tabela-55)
+📊 Valores: [tabela 51](docs/informacoes_tecnicas.md#tabela-51) · [tabela 52](docs/informacoes_tecnicas.md#tabela-52) · [tabela 53](docs/informacoes_tecnicas.md#tabela-53)
 
 ##### Correção das concentrações de partículas (PM10 e PM2.5)
 
@@ -703,7 +719,7 @@ A interpolação linear é adequada neste caso porque:
 
 Como limitação, a interpolação assume uma variação gradual entre dias consecutivos e pode suavizar eventuais picos reais nos dias corrigidos. Dado o número reduzido de casos, este efeito é desprezável. A série alvo (admissões hospitalares) não é afetada por esta correção.
 
-📊 Valores: [tabela 56](docs/informacoes_tecnicas.md#tabela-56)
+📊 Valores: [tabela 54](docs/informacoes_tecnicas.md#tabela-54)
 
 #### 2. Verifique se existem dados omissos e, em caso afirmativo, preencha os valores em falta.
 
@@ -758,7 +774,7 @@ Varia entre 9 e 76, e tem uma média ≈ 34.6 e mediana de 35.
 A CV ≈ 0.38 indica alguma dispersão e o skew ≈ 0.14 indica um ligeiro enviesamento à direita.
 Isto consegue-se observar no histograma onde, embora não se consiga observar uma curva normal muito bem formada, consegue-se ver um ligeiro enviesamento à direita devido à cauda direita ser um pouco mais forte.
 
-📊 Valores: [tabela 57](docs/informacoes_tecnicas.md#tabela-57)
+📊 Valores: [tabela 55](docs/informacoes_tecnicas.md#tabela-55)
 
 ##### Admissões por dia da semana e por mês
 
@@ -784,7 +800,7 @@ Os outliers foram identificados pela regra do boxplot: valores abaixo de Q1 − 
 
 Por serem valores plausíveis e com explicação sazonal, estes outliers não foram corrigidos nem removidos.
 
-📊 Valores: [tabela 58](docs/informacoes_tecnicas.md#tabela-58)
+📊 Valores: [tabela 56](docs/informacoes_tecnicas.md#tabela-56)
 
 #### 4. Obtenha o cronograma e o correlograma da série e a partir destes gráficos, caracterize, justificando, a série no que diz respeito à tendência, sazonalidade e variância.
 
@@ -830,7 +846,7 @@ Uma série é (fracamente) estacionária quando a média e a variância são con
 
 **Comparação.** Os dois métodos contam a mesma história: o nível da série sobe no inverno e desce no verão, cai em 2013 e 2014 e recupera depois, há bastante mais admissões nos dias úteis do que ao fim de semana, e o que sobra, o resíduo, fica à volta de zero. As diferenças são pequenas. A clássica usa um único padrão semanal para todos os anos e não calcula a tendência nas pontas da série, enquanto a STL calcula-a em todos os dias e deixa o padrão da semana mudar um pouco. Como os dois métodos apontam para os mesmos dias fora do normal, esses dias estão mesmo nos dados e não são um efeito do método. Serão analisados no ponto 7.
 
-📊 Valores: [tabela 59](docs/informacoes_tecnicas.md#tabela-59) · [tabela 60](docs/informacoes_tecnicas.md#tabela-60)
+📊 Valores: [tabela 57](docs/informacoes_tecnicas.md#tabela-57) · [tabela 58](docs/informacoes_tecnicas.md#tabela-58)
 
 #### 7. A partir dos resultados obtidos em 6., reavalie a existência de outliers na série.
 
@@ -838,7 +854,7 @@ Uma série é (fracamente) estacionária quando a média e a variância são con
 
 **O que mudou face ao ponto 3.** Nas admissões originais não havia nenhum outlier, e nos resíduos há 60 na clássica e 61 na STL. A sazonalidade escondia-os. As 14 admissões de 9/2/2016 (terça-feira), por exemplo, não se destacam na análise original, mas ficam 30,5 admissões abaixo do valor que a tendência e a sazonalidade indicam para esse dia, o que corresponde ao resíduo de -30,5. Os limites e a contagem de outliers por método são os seguintes.
 
-📊 Valores: [tabela 61](docs/informacoes_tecnicas.md#tabela-61)
+📊 Valores: [tabela 59](docs/informacoes_tecnicas.md#tabela-59)
 
 Cada método tem apenas 1 outlier extremo (regra de 3·IQ). Nos outliers da STL, nenhum dos que ficam abaixo do esperado cai num sábado ou domingo: todos caem de segunda a sexta.
 
@@ -849,12 +865,12 @@ Cada método tem apenas 1 outlier extremo (regra de 3·IQ). Nos outliers da STL,
 
 **Conclusão.** A reavaliação mostra que a série tem outliers que o ponto 3 não detetou, porque a sazonalidade os escondia. A maior parte dos dias em que os três métodos concordam (18 em 24) são dias úteis com poucas admissões que coincidem com feriados, e os restantes são picos de procura sem causa de calendário evidente. Como correspondem a acontecimentos reais, não foram removidos nem corrigidos. Terão de ser tidos em conta na previsão: o conjunto de teste (22 a 31 de dezembro de 2016) inclui o Natal, e métodos que assumem um padrão semanal fixo podem errar mais nos feriados.
 
-📊 Valores: [tabela 62](docs/informacoes_tecnicas.md#tabela-62) · [tabela 63](docs/informacoes_tecnicas.md#tabela-63) · [tabela 64](docs/informacoes_tecnicas.md#tabela-64) · [tabela 65](docs/informacoes_tecnicas.md#tabela-65) · [tabela 66](docs/informacoes_tecnicas.md#tabela-66)
+📊 Valores: [tabela 60](docs/informacoes_tecnicas.md#tabela-60) · [tabela 61](docs/informacoes_tecnicas.md#tabela-61) · [tabela 62](docs/informacoes_tecnicas.md#tabela-62) · [tabela 63](docs/informacoes_tecnicas.md#tabela-63) · [tabela 64](docs/informacoes_tecnicas.md#tabela-64)
 
 ### 3ª Parte - Previsão do número de admissões
 Comece por dividir os dados: Considere para teste os últimos dez dias, entre 22/12/2016 e 31/12/2016, inclusive. As restantes observações constituem a serie de treino.
 
-📊 Valores: [tabela 67](docs/informacoes_tecnicas.md#tabela-67) · [tabela 68](docs/informacoes_tecnicas.md#tabela-68)
+📊 Valores: [tabela 65](docs/informacoes_tecnicas.md#tabela-65) · [tabela 66](docs/informacoes_tecnicas.md#tabela-66)
 
 A cada dia, a previsão (Ŷt) é literalmente o valor real do dia anterior (Yt-1) — daí o "percurso" andar sempre um dia atrasado face ao real, como se vê no gráfico do ponto 8 abaixo (substitui ali o naïve "achatado").:
 
@@ -893,7 +909,7 @@ Para o período de teste (22 a 31 de dezembro de 2016), o efeito mais importante
 
 Resultados no teste. A comparação quantitativa das variantes é apresentada no ponto 10, juntamente com os métodos simples do ponto 8.
 
-📊 Valores: [tabela 69](docs/informacoes_tecnicas.md#tabela-69)
+📊 Valores: [tabela 67](docs/informacoes_tecnicas.md#tabela-67)
 
 #### 10. Dos métodos considerados em 8. e 9., selecione aquele para o qual obteve melhores resultados de previsão.
 
@@ -911,7 +927,7 @@ O teste de Ljung-Box verifica se existem autocorrelações significativas nos re
 
 Conclui-se que o Holt-Winters aditivo é o melhor compromisso entre precisão e simplicidade, mas os resíduos continuam a mostrar alguma dependência temporal e não são perfeitamente normais. Isso não invalida o modelo, mas sugere que mais informação complementar (por exemplo, indicadores de feriado ou modelos com efeitos de calendário) poderia melhorar ainda mais a previsão.
 
-📊 Valores: [tabela 70](docs/informacoes_tecnicas.md#tabela-70)
+📊 Valores: [tabela 68](docs/informacoes_tecnicas.md#tabela-68)
 
 #### Validação pelos resíduos do método escolhido
 
@@ -921,7 +937,7 @@ A verificação usa dois testes diferentes:
 - **Teste de Ljung-Box:** verifica se existe autocorrelação conjunta dos resíduos até ao desfasamento (*lag*) definido. A hipótese nula é a ausência de autocorrelação nesses desfasamentos.
 - **Teste de Jarque-Bera:** verifica se a distribuição dos resíduos é compatível com uma distribuição normal, usando a assimetria (*skewness*) e a curtose (*kurtosis*).
 
-📊 Valores: [tabela 71](docs/informacoes_tecnicas.md#tabela-71)
+📊 Valores: [tabela 69](docs/informacoes_tecnicas.md#tabela-69)
 
 **Interpretação.** Um valor-p baixo no Ljung-Box leva à rejeição da hipótese de ausência de autocorrelação: ainda existe estrutura temporal nos resíduos. Um valor-p baixo no Jarque-Bera leva à rejeição da hipótese de normalidade: a distribuição dos resíduos não é bem descrita por uma normal. Estes resultados não significam a mesma coisa e devem ser interpretados separadamente.
 
