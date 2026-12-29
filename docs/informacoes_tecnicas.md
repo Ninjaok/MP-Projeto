@@ -110,7 +110,7 @@ O script corre o código do notebook sem o alterar e usa uma thread por processo
 
 ## Relatório do TP3
 
-O HTML e o PDF em `docs/tp3/` saem do notebook já executado, sem voltar a correr o código. Têm capa, índice numa página própria (com o número da página de cada entrada), páginas numeradas, letra Arial (texto a 12 pt) e a árvore de conclusão numa página deitada; não mostram o código, que fica no notebook. Na 2ª parte usam as figuras de `figures/parte2`, um gráfico por série. Precisa de `nbconvert` e do Google Chrome:
+O HTML e o PDF em `docs/tp3/` saem do notebook já executado, sem voltar a correr o código. Têm capa, índice numa página própria (com o número da página de cada entrada), páginas numeradas, letra Arial (texto a 12 pt) e a Árvore de Decisão numa página deitada; não mostram o código, que fica no notebook. Na 2ª parte usam as figuras de `figures/parte2`, um gráfico por série. Precisa de `nbconvert` e do Google Chrome:
 
 ```bash
 pip install nbconvert pymupdf
@@ -1404,7 +1404,7 @@ Ljung-Box do modelo só com calendário (L = 14, 21, 28), valor-p: [0.764, 0.918
 
 #### Tabela 100
 
-Comparação de todos os modelos de previsão da árvore de conclusão. VC é a validação cruzada (258 origens) e teste são os dias 22 a 31/12/2016; RMSE e MAE em admissões, quanto menor, melhor. A negrito, o melhor de cada coluna. Primeiro os modelos com validação cruzada, pela ordem do RMSE VC; depois os outros, pela ordem do RMSE no teste.
+Comparação de todos os modelos de previsão da Árvore de Decisão. VC é a validação cruzada (258 origens) e teste são os dias 22 a 31/12/2016; RMSE e MAE em admissões, quanto menor, melhor. A negrito, o melhor de cada coluna. Primeiro os modelos com validação cruzada, pela ordem do RMSE VC; depois os outros, pela ordem do RMSE no teste.
 
 | Modelo | Ponto | RMSE VC | MAE VC | MAPE VC | RMSE teste | MAE teste | MAPE teste | Decisão |
 | --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |

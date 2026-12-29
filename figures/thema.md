@@ -80,7 +80,7 @@ Aplicado por `aplicar_tema` em `thema.py`.
 - Um gráfico por ficheiro: os painéis do notebook são gravados em separado.
 - Legenda por baixo do gráfico, nunca por cima dos dados.
 - Largura de 12 polegadas, para a letra ter o mesmo tamanho (os boxplots das variáveis mantêm 9, por ficarem a duas colunas).
-- Exceções, que ficam com a largura toda e se abrem à parte: `resumo_fluxograma_linha`, o percurso do ponto 13 numa só linha (41 polegadas), e `conclusao_arvore`, a árvore de conclusão completa (16 polegadas), que no PDF ocupa uma página deitada.
+- Exceções, que ficam com a largura toda e se abrem à parte: `resumo_fluxograma_linha`, o percurso do ponto 13 numa só linha (41 polegadas), e `conclusao_arvore`, a Árvore de Decisão (16 polegadas), que no PDF ocupa uma página deitada.
 - Meses e rótulos em português; sem o prefixo "Ponto N" nos títulos.
 
 ## Boxplots das variáveis

@@ -158,4 +158,4 @@ Sem figuras neste ponto; a equação está no [relatório](../../README.md#14-ap
 
 <p align="center"><img src="../../figures/parte5/ponto15/conclusao_fluxograma.png" alt="Fluxograma da conclusão: do ponto de partida à regressão só com calendário, o modelo recomendado" width="90%"></p>
 
-<p align="center"><img src="../../figures/parte5/ponto15/conclusao_arvore.png" alt="Árvore de conclusão completa: modelos da série em cima e regressão dinâmica em baixo, até ao modelo recomendado" width="100%"></p>
+<p align="center"><img src="../../figures/parte5/ponto15/conclusao_arvore.png" alt="Árvore de Decisão: modelos da série em cima e regressão dinâmica em baixo, até ao modelo recomendado" width="100%"></p>

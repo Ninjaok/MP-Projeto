@@ -1420,7 +1420,7 @@ O modelo recomendado para prever 10 dias é a **regressão dinâmica só com cal
 
 <p align="center"><img src="figures/parte5/ponto15/conclusao_fluxograma.png" alt="Fluxograma da conclusão: do ponto de partida à regressão só com calendário, o modelo recomendado" width="100%"></p>
 
-<p align="center"><img src="figures/parte5/ponto15/conclusao_arvore.png" alt="Árvore de conclusão completa: modelos da série em cima e regressão dinâmica em baixo, até ao modelo recomendado" width="100%"></p>
+<p align="center"><img src="figures/parte5/ponto15/conclusao_arvore.png" alt="Árvore de Decisão: modelos da série em cima e regressão dinâmica em baixo, até ao modelo recomendado" width="100%"></p>
 
 📊 Valores: [tabela 100](docs/informacoes_tecnicas.md#tabela-100) · [tabela 101](docs/informacoes_tecnicas.md#tabela-101)
 
