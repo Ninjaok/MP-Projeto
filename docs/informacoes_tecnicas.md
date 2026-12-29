@@ -4,7 +4,7 @@ Projeto de Métodos de Previsão (ISEL, 2026/2027). Ver também [`formulas.md`](
 
 ## Ambiente
 
-| Componente | Versão usada no TP2 |
+| Componente | Versão usada no TP2 e no TP3 |
 | --- | --- |
 | Python | 3.9.6 |
 | numpy | 2.0.2 |
@@ -20,10 +20,12 @@ Os restantes pacotes (`openpyxl`, `python-dateutil`, `jupyter`) estão em [`requ
 | Caminho | Conteúdo |
 | --- | --- |
 | `data/dados_mp_202627.xlsx` | Dados, folhas `daily_data` e `variaveis` |
-| `notebooks/tp1.ipynb`, `notebooks/tp2.ipynb` | Código e respostas |
-| `docs/tp1/`, `docs/tp2/`, `docs/tp3/` | Enunciados e relatórios (o TP3 só tem o enunciado) |
+| `notebooks/tp1.ipynb`, `notebooks/tp2.ipynb`, `notebooks/tp3.ipynb` | Código e respostas |
+| `docs/tp1/`, `docs/tp2/`, `docs/tp3/` | Enunciados e relatórios |
 | `docs/enunciados.md` | Texto dos três enunciados |
-| `figures/` | Figuras do README e [`thema.md`](../figures/thema.md) |
+| `figures/` | Figuras do README, numa pasta por parte e ponto, e [`thema.md`](../figures/thema.md) |
+| `scripts/` | Figuras (`gerar_figuras.py`, `thema.py`) e relatório do TP3 (`exportar_relatorio.py`) |
+| `LICENSE` | Licença MIT; o [README](../README.md#licença) diz o que fica de fora |
 
 ## Dados
 
@@ -36,7 +38,7 @@ Os restantes pacotes (`openpyxl`, `python-dateutil`, `jupyter`) estão em [`requ
 | Treino | 01/01/2009 a 21/12/2016 (2912 dias) |
 | Teste | 22/12/2016 a 31/12/2016 (10 dias) |
 
-Se o ficheiro não existir, o `tp2.ipynb` descarrega-o de uma folha de cálculo Google indicada no próprio código.
+Se o ficheiro não existir, o `tp2.ipynb` e o `tp3.ipynb` descarregam-no de uma folha de cálculo Google indicada no próprio código.
 
 ## Etapas do tratamento
 
@@ -59,6 +61,9 @@ Se o ficheiro não existir, o `tp2.ipynb` descarrega-o de uma folha de cálculo 
 | SARIMA | `SARIMAX`, ordem (1,0,2)(1,1,1,7), sobre ln(Y) |
 | SARIMA com feriado | A mesma ordem, com uma variável binária de feriado em dia útil |
 | Intervalos *bootstrap* | 10 000 trajetórias, semente 2026 |
+| Regressão dinâmica (ponto 13) | `SARIMAX` sobre ln(Y), erros (1,0,2)(1,1,1,7), sem constante, com NO2, velocidade e direção do vento (seno e cosseno), divididos pelo desvio padrão do treino, e os feriados em dia útil não corrigidos no ponto 7 |
+| Modelo recomendado (ponto 15) | `SARIMAX` sobre ln(Y) sem a correção de outliers, erros (1,0,2)(1,1,1,7), com feriado, 24/31 de dezembro, véspera de feriado, agosto e 4 harmónicos de Fourier |
+| Variáveis *ex-ante* | NO2 e vento: média dos dias a ±7 dias do mesmo dia do ano, até à origem |
 
 ### Parâmetros estimados
 
@@ -72,11 +77,11 @@ Se o ficheiro não existir, o `tp2.ipynb` descarrega-o de uma folha de cálculo 
 
 | SARIMA em ln | Estimativa | Erro padrão | z |
 | --- | ---: | ---: | ---: |
-| AR(1), φ | 0,9859 | 0,0045 | 221,18 |
-| MA(1), θ₁ | −0,7705 | 0,0167 | −46,16 |
+| AR(1), φ | 0,9859 | 0,0045 | 221,15 |
+| MA(1), θ₁ | −0,7704 | 0,0167 | −46,16 |
 | MA(2), θ₂ | −0,1109 | 0,0177 | −6,26 |
 | AR sazonal, Φ | 0,1240 | 0,0186 | 6,65 |
-| MA sazonal, Θ | −0,9483 | 0,0072 | −132,16 |
+| MA sazonal, Θ | −0,9483 | 0,0072 | −132,18 |
 
 Variância dos erros: σ² = 0,04212. Menor módulo das raízes: 1,014 (AR) e 1,008 (MA). A otimização convergiu em 44 iterações. Os sinais MA seguem a convenção do `statsmodels`.
 
@@ -90,24 +95,37 @@ Variância dos erros: σ² = 0,04212. Menor módulo das raízes: 1,014 (AR) e 1,
 | Origens | 258, de 04/01/2012 a 07/12/2016 |
 | Horizonte | 10 dias |
 | Execução | Em paralelo com `fork`, até 8 processos; sem `fork`, sequencial |
+| Modelos de regressão (ponto 15) | As mesmas origens; em blocos de 11 origens, cada estimação parte dos parâmetros da anterior |
+| Numérico | Uma thread por processo (definido no `tp3.ipynb`) |
 
 ## Figuras
 
-As figuras são geradas por `gerar_figuras.py`, com o estilo de `thema.py`, ambos fora do repositório, em `~/Developer/global/`. Na raiz do projeto:
+As figuras são geradas por `gerar_figuras.py`, com o estilo de `thema.py`, ambos em [`scripts/`](../scripts). Na raiz do projeto:
 
 ```bash
-python ~/Developer/global/gerar_figuras.py
+python scripts/gerar_figuras.py
 ```
 
-O script corre o código do TP2 sem o alterar e usa uma thread por processo.
+O script corre o código do notebook sem o alterar e usa uma thread por processo.
+
+## Relatório do TP3
+
+O HTML e o PDF em `docs/tp3/` saem do notebook já executado, sem voltar a correr o código. Têm capa, índice numa página própria (com o número da página de cada entrada), páginas numeradas, letra Arial (texto a 12 pt) e a árvore de conclusão numa página deitada; não mostram o código, que fica no notebook. Na 2ª parte usam as figuras de `figures/parte2`, um gráfico por série. Precisa de `nbconvert` e do Google Chrome:
+
+```bash
+pip install nbconvert pymupdf
+python scripts/exportar_relatorio.py
+```
 
 ## Limitações conhecidas
 
-- Quem clonar o repositório não tem os scripts das figuras.
-- Os relatórios em PDF e HTML são anteriores à reorganização das pastas e ao thema: mostram o caminho antigo dos dados e o estilo antigo.
+- Os relatórios em PDF e HTML do TP1 e do TP2 são anteriores à reorganização das pastas e ao thema: mostram o caminho antigo dos dados e o estilo antigo.
 - A ordem do SARIMA foi escolhida com todo o treino, o que liga ligeiramente a validação cruzada aos dados recentes.
 - Os 24 valores corrigidos usam a STL de todo o treino, mesmo nas origens antigas.
 - A tolerância de ponto de 26/12/2016 não está no calendário de feriados.
+- Na regressão dinâmica, a escolha das variáveis e da ordem usa todo o treino; na validação cruzada, só os parâmetros são reestimados em cada origem.
+- A previsão *ex-post* usa o NO2 e o vento observados no teste; o modelo recomendado não usa poluição nem meteorologia.
+- A coluna de feriados da regressão do ponto 13 não marca os feriados que o ponto 7 corrigiu.
 
 ## Tabelas de resultados
 
@@ -569,19 +587,19 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 
 |  | estimativa | erro padrão | z | valor-p |
 | --- | ---: | ---: | ---: | ---: |
-| ar.L1 | 0.9859 | 0.0045 | 221.1785 | 0.0 |
-| ma.L1 | -0.7705 | 0.0167 | -46.1604 | 0.0 |
-| ma.L2 | -0.1109 | 0.0177 | -6.2571 | 0.0 |
-| ar.S.L7 | 0.1240 | 0.0186 | 6.6504 | 0.0 |
-| ma.S.L7 | -0.9483 | 0.0072 | -132.1640 | 0.0 |
+| ar.L1 | 0.9859 | 0.0045 | 221.1545 | 0.0 |
+| ma.L1 | -0.7704 | 0.0167 | -46.1577 | 0.0 |
+| ma.L2 | -0.1109 | 0.0177 | -6.2595 | 0.0 |
+| ar.S.L7 | 0.1240 | 0.0186 | 6.6521 | 0.0 |
+| ma.S.L7 | -0.9483 | 0.0072 | -132.1824 | 0.0 |
 
 #### Tabela 37
 
 |  | Q | valor-p |
 | --- | ---: | ---: |
-| L=14 (=2m) | 8.7107 | 0.4644 |
-| L=21 | 13.0060 | 0.6723 |
-| L=28 | 22.0465 | 0.5174 |
+| L=14 (=2m) | 8.7108 | 0.4644 |
+| L=21 | 13.0071 | 0.6722 |
+| L=28 | 22.0492 | 0.5173 |
 
 #### Tabela 38
 
@@ -631,7 +649,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 
 |  | ME | RMSE | MAE | MAPE | RMSE 1 passo (treino) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| SARIMA (ln) | 1.254 | 8.479 | 6.097 | 16.022 | 6.723 |
+| SARIMA (ln) | 1.255 | 8.479 | 6.097 | 16.022 | 6.723 |
 | SARIMA (escala original) | 1.319 | 6.895 | 5.355 | 13.080 | 6.754 |
 | Holt-Winters aditivo (Q10) | 0.796 | 7.293 | 5.519 | 13.120 | 6.810 |
 | Naïve sazonal (m=7) | -0.600 | 8.933 | 7.200 | 17.262 | NaN |
@@ -655,8 +673,8 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 
 |  | σ (ln) | assimetria | curtose | Jarque-Bera | Ljung-Box (L=14) valor-p | AIC + jacobiano |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Q11: treino corrigido, sem feriado | 0.206 | -0.700 | 4.973 | 705.381 | 0.464 | 19204.980 |
-| Treino original, sem feriado | 0.221 | -0.948 | 6.210 | 1676.017 | 0.493 | 19600.682 |
+| Q11: treino corrigido, sem feriado | 0.206 | -0.700 | 4.973 | 705.354 | 0.464 | 19204.980 |
+| Treino original, sem feriado | 0.221 | -0.948 | 6.210 | 1675.916 | 0.493 | 19600.682 |
 | Treino original, com feriado | 0.190 | -0.265 | 4.101 | 179.668 | 0.819 | 18719.727 |
 
 #### Tabela 44
@@ -664,7 +682,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 |  | ME | RMSE | MAE | MAPE |
 | --- | ---: | ---: | ---: | ---: |
 | SARIMA (ln) + feriado | -0.205 | 8.988 | 6.293 | 16.589 |
-| SARIMA (ln) | 1.254 | 8.479 | 6.097 | 16.022 |
+| SARIMA (ln) | 1.255 | 8.479 | 6.097 | 16.022 |
 | Holt-Winters aditivo (Q10) | 0.796 | 7.293 | 5.519 | 13.120 |
 
 #### Tabela 45
@@ -683,9 +701,9 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 |  | ME | RMSE | MAE | MAPE |
 | --- | ---: | ---: | ---: | ---: |
 | Holt-Winters aditivo (Q10) | -0.076 | 7.109 | 5.229 | 18.788 |
-| SARIMA (ln) | -0.432 | 7.079 | 5.185 | 18.641 |
+| SARIMA (ln) | -0.426 | 7.089 | 5.195 | 18.669 |
 | SARIMA (escala original) | -0.234 | 7.108 | 5.241 | 18.804 |
-| SARIMA (ln) + feriado | -0.253 | 6.220 | 4.704 | 16.236 |
+| SARIMA (ln) + feriado | -0.255 | 6.227 | 4.711 | 16.265 |
 | Naïve sazonal (m=7) | -0.093 | 8.562 | 6.250 | 21.601 |
 
 #### Tabela 47
@@ -693,17 +711,17 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | h | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Holt-Winters aditivo (Q10) | 7.26 | 7.79 | 4.99 | 5.48 | 7.70 | 7.79 | 7.61 | 7.80 | 8.47 | 5.15 |
-| SARIMA (ln) | 7.37 | 7.82 | 4.58 | 4.97 | 7.81 | 7.86 | 7.60 | 7.93 | 8.59 | 4.76 |
+| SARIMA (ln) | 7.35 | 7.82 | 4.58 | 4.96 | 7.81 | 7.87 | 7.62 | 8.01 | 8.60 | 4.77 |
 | SARIMA (escala original) | 7.30 | 7.82 | 4.81 | 5.21 | 7.76 | 7.84 | 7.65 | 7.89 | 8.55 | 5.01 |
-| SARIMA (ln) + feriado | 6.53 | 6.54 | 4.47 | 4.96 | 6.97 | 6.39 | 6.77 | 7.07 | 7.09 | 4.63 |
+| SARIMA (ln) + feriado | 6.54 | 6.56 | 4.48 | 4.96 | 6.98 | 6.40 | 6.78 | 7.08 | 7.08 | 4.63 |
 | Naïve sazonal (m=7) | 9.42 | 9.31 | 5.46 | 5.79 | 9.66 | 9.28 | 9.46 | 9.52 | 10.07 | 5.78 |
 
 #### Tabela 48
 
 |  | Holt-Winters aditivo (Q10) | SARIMA (ln) | SARIMA (escala original) | SARIMA (ln) + feriado | Naïve sazonal (m=7) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Janelas com feriado | 8.976 | 9.082 | 9.071 | 6.106 | 10.061 |
-| Janelas sem feriado | 5.951 | 5.895 | 5.920 | 5.783 | 7.394 |
+| Janelas com feriado | 8.976 | 9.084 | 9.071 | 6.104 | 10.061 |
+| Janelas sem feriado | 5.951 | 5.909 | 5.920 | 5.794 | 7.394 |
 
 #### Tabela 49
 
@@ -712,7 +730,7 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | Holt-Winters aditivo (Q10) | 6.27 | 15.66 | 6.67 | 11.49 | 14.37 | 7.29 | 10.29 |
 | SARIMA (ln) | 5.48 | 16.06 | 6.68 | 10.58 | 15.37 | 8.48 | 10.44 |
 | SARIMA (escala original) | 5.70 | 15.53 | 6.61 | 10.97 | 13.92 | 6.90 | 9.94 |
-| SARIMA (ln) + feriado | 6.03 | 12.70 | 5.31 | 9.53 | 13.56 | 8.99 | 9.35 |
+| SARIMA (ln) + feriado | 5.71 | 12.70 | 5.31 | 9.53 | 13.56 | 8.99 | 9.30 |
 | Naïve sazonal (m=7) | 5.59 | 16.80 | 8.94 | 19.00 | 16.47 | 8.93 | 12.62 |
 
 ### TP1 · Resumo
@@ -978,9 +996,470 @@ Valores lidos das saídas guardadas nos notebooks, pela ordem em que são referi
 | Ausência de autocorrelação | rejeitada | Ljung-Box (\(L=2m=14\)) |
 | Normalidade | rejeitada | Jarque-Bera |
 
+### TP3 · Ponto 13
+
+#### Tabela 70
+
+| Passo | O que se fez | O que se viu | Decisão |
+| --- | --- | --- | --- |
+| 1 | Observar as admissões e as 10 variáveis no tempo | O NO2 acompanha as admissões e as temperaturas variam ao contrário | Medir a ligação |
+| 2 | Matriz de correlações | NO2 0,37; temperaturas entre -0,26 e -0,28; há variáveis quase iguais | A direção do vento passa a seno e cosseno |
+| 3 | Retirar variáveis repetidas | Temperaturas entre 0,88 e 0,97; PM10 e PM2.5 0,87 | Ficam a temperatura média e a PM10 |
+| 4 | Separar o dia da semana e a época do ano | Nenhuma correlação passa de 0,08 | O modelo tem de tratar os dois |
+| 5 | Testar a estacionariedade | O ADF dá todas como estacionárias, mas o gráfico do NO2 mostra um ciclo anual | Diferença de 7 dias (D = 1) em todas |
+| 6 | Regressão linear com 8 variáveis | R² = 0,228; 32 admissões ao fim de semana quando houve 21; resíduos autocorrelacionados | É preciso modelar os erros |
+| 7 | Juntar o SARIMA do ponto 11 | 20,7 ao fim de semana (houve 20,6); Ljung-Box valor-p 0,407 | Passa a ser a base |
+| 8 | Comparar com o SARIMA sem variáveis | Erro médio 5,03 → 5,00; AICc 19177,33 → 19137,99 | As variáveis ajudam pouco, mas ficam |
+| 9 | Juntar lags de 1 a 3 dias | O AICc sobe 10,7, 19,9 e 29,7 pontos | Só os valores do próprio dia |
+| 10 | Retirar variáveis uma a uma | AICc 19137,99 → 19134,12 | Saem a pressão, a temperatura média e a PM10 |
+| 11 | Comparar ordens dos erros | (1,0,2)(1,1,1)₇ continua a ter o menor AICc | Mantém-se a ordem |
+| 12 | Marcar os 50 feriados em dia útil não corrigidos | AICc desce 487 pontos; erro médio 5,00 → 4,71 | Entra a coluna dos feriados |
+| 13 | Voltar a retirar cada variável | Sem a humidade o AICc fica em 18646,19 | Sai a humidade |
+| 14 | Um lag de cada vez, de 1 a 7 dias | 10 de 49 baixam o AICc, no máximo 3,9 pontos | Mantém-se o modelo |
+| 15 | Diagnosticar os resíduos | Sem autocorrelação (valor-p 0,643 e 0,796); normalidade rejeitada | Intervalos por *bootstrap* |
+| 16 | Prever os 10 dias, *ex-post* | RMSE 8,73 e MAE 5,96; 26/12 e 31/12 somam 80% do erro quadrático | O teste avalia, não muda o modelo |
+
+#### Tabela 71
+
+|  | ADF na série original | ADF com a diferença de 7 dias |
+| --- | ---: | ---: |
+| Admissões | Estacionária (0,036) | Estacionária (< 0,001) |
+| NO2 | Estacionária (0,001) | Estacionária (< 0,001) |
+| PM10 | Estacionária (< 0,001) | Estacionária (< 0,001) |
+| Temperatura média | Estacionária (0,023) | Estacionária (< 0,001) |
+| Humidade relativa | Estacionária (< 0,001) | Estacionária (< 0,001) |
+| Pressão à superfície | Estacionária (< 0,001) | Estacionária (< 0,001) |
+| Velocidade do vento | Estacionária (< 0,001) | Estacionária (< 0,001) |
+| Direção do vento (seno) | Estacionária (< 0,001) | Estacionária (< 0,001) |
+| Direção do vento (cosseno) | Estacionária (< 0,001) | Estacionária (< 0,001) |
+
+#### Tabela 72
+
+| Variável | Decisão | Porquê |
+|---|---|---|
+| Temperatura mínima | Sai | Quase igual à média (0,96) |
+| Temperatura máxima | Sai | Quase igual à média (0,97) |
+| PM2.5 | Sai | Quase igual à PM10 (0,87) |
+| PM10 | Vai ao modelo | De 0,24 para 0,08 |
+| NO2 | Vai ao modelo | De 0,37 para 0,07 |
+| Temperatura média | Vai ao modelo | De -0,27 para 0,03 |
+| Humidade relativa | Vai ao modelo | De 0,09 para -0,03 |
+| Pressão à superfície | Vai ao modelo | De 0,09 para 0,02 |
+| Velocidade do vento | Vai ao modelo | De -0,03 para -0,01 |
+| Direção do vento (seno e cosseno) | Vai ao modelo | Seno de 0,12 para 0,06; cosseno de -0,07 para 0,01 |
+
+#### Tabela 73
+
+|  | NO2 (µg/m³) | Temperatura média (°C) | Admissões calculadas | Admissões observadas |
+| --- | ---: | ---: | ---: | ---: |
+| Sexta, 23/04/2010 | 80 | 16,2 | 33 | 47 |
+| Sábado, 24/04/2010 | 78 | 16,0 | 33 | 27 |
+
+#### Tabela 74
+
+```text
+Teste de Ljung-Box (14 lags): estatística = 3620,5 | valor-p < 0,001
+R² = 0,228
+```
+
+|  | Valor-p do coeficiente |
+| --- | ---: |
+| NO2 | < 0,001 |
+| PM10 | < 0,001 |
+| Temperatura média | < 0,001 |
+| Humidade relativa | < 0,001 |
+| Pressão à superfície | 0,090 |
+| Velocidade do vento | < 0,001 |
+| Direção do vento (seno) | < 0,001 |
+| Direção do vento (cosseno) | < 0,001 |
+
+#### Tabela 75
+
+|  | Admissões observadas | Só a regressão | Só o SARIMA | Regressão com o SARIMA |
+| --- | ---: | ---: | ---: | ---: |
+| Segunda a sexta | 40,2 | 36,0 | 40,4 | 40,4 |
+| Sábado e domingo | 20,6 | 32,0 | 20,8 | 20,7 |
+
+#### Tabela 76
+
+|  | Estatística de Ljung-Box | Valor-p |
+| --- | ---: | ---: |
+| Só a regressão | 3599,4 | < 0,001 |
+| Regressão com o SARIMA | 9,3 | 0,407 |
+
+#### Tabela 77
+
+|  | Erro médio absoluto (admissões) | RMSE (admissões) | AICc (escala das admissões) |
+| --- | ---: | ---: | ---: |
+| Só o SARIMA | 5,03 | 6,706 | 19177,33 |
+| Regressão com o SARIMA | 5,00 | 6,646 | 19137,99 |
+
+#### Tabela 78
+
+|  | Mudança das variáveis | Erro do SARIMA sozinho |
+| --- | ---: | ---: |
+| Média sem sinal (admissões) | 0,78 | 5,03 |
+| Dias acima de 1 admissão | 28,6% | 85,9% |
+| Dias acima de 2 admissões | 6,2% | 72,8% |
+| Dias acima de 5 admissões | 0,0% | 39,8% |
+
+```text
+Dias em que o erro fica menor com as variáveis: 52,7%
+```
+
+#### Tabela 79
+
+|  | Erro médio absoluto (admissões) | RMSE (admissões) | Ljung-Box (14 lags), valor-p |
+| --- | ---: | ---: | ---: |
+| Só o próprio dia | 5,00 | 6,646 | 0,407 |
+| 1 dia para trás | 5,00 | 6,643 | 0,426 |
+| 2 dias para trás | 4,99 | 6,637 | 0,379 |
+| 3 dias para trás | 4,98 | 6,628 | 0,393 |
+
+#### Tabela 80
+
+|  | AICc (escala das admissões) |
+| --- | ---: |
+| Com as 7 variáveis | 19137,99 |
+| Sem Pressão à superfície (além das anteriores) | 19136,04 |
+| Sem Temperatura média (além das anteriores) | 19134,29 |
+| Sem PM10 (além das anteriores) | 19134,12 |
+
+#### Tabela 81
+
+|  | AICc (escala das admissões) | Ljung-Box (14 lags), valor-p |
+| --- | ---: | ---: |
+| (1,0,2)(1,1,1)7 | 19134,12 | 0,419 |
+| (2,0,1)(1,1,1)7 | 19134,94 | 0,371 |
+| (2,0,2)(1,1,1)7 | 19135,70 | 0,325 |
+| (1,0,1)(1,1,1)7 | 19159,40 | < 0,001 |
+| (1,0,2)(0,1,1)7 | 19163,52 | < 0,001 |
+| (0,0,2)(1,1,1)7 | 19373,68 | < 0,001 |
+| (1,0,2)(1,1,0)7 | 19858,62 | < 0,001 |
+
+#### Tabela 82
+
+|  | AICc (escala das admissões) | Erro médio absoluto (admissões) | RMSE (admissões) | Ljung-Box (14 lags), valor-p | Efeito num dia marcado |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sem coluna de feriados | 19134,12 | 5,00 | 6,653 | 0,419 | não tem |
+| Coluna com todos os feriados | 18858,29 | 4,84 | 6,317 | 0,467 | -29% |
+| Coluna só com os dias úteis não corrigidos | 18647,03 | 4,71 | 6,177 | 0,593 | -45% |
+
+#### Tabela 83
+
+| Modelo | AICc (escala das admissões) | Erro médio absoluto (admissões) | RMSE (admissões) | Ljung-Box (14 lags), valor-p |
+| --- | ---: | ---: | ---: | ---: |
+| Com a humidade | 18647,03 | 4,709 | 6,177 | 0,593 |
+| Sem a humidade | 18646,19 | 4,708 | 6,176 | 0,643 |
+
+```text
+Ao tirar a humidade, o valor calculado para cada dia muda em média 0,10 admissões e no máximo 0,73
+```
+
+#### Tabela 84
+
+```text
+Baixam o AICc: 10 de 49 modelos
+```
+
+| Variável | Lag (dias) | Diferença de AICc | Diferença no erro médio (admissões) | Contributo para o modelo |
+| --- | ---: | ---: | ---: | ---: |
+| Temperatura média | 7 | -3,86 | -0,006 | Reduzido |
+| Temperatura média | 6 | -3,63 | 0,003 | Reduzido |
+| Temperatura média | 5 | -2,79 | 0,001 | Reduzido |
+| NO2 | 1 | -2,29 | -0,001 | Reduzido |
+| Humidade relativa | 7 | -1,72 | 0,004 | Residual |
+| Direção do vento | 3 | -0,63 | -0,003 | Residual |
+| Velocidade do vento | 4 | -0,25 | -0,003 | Residual |
+| Pressão à superfície | 2 | -0,16 | 0,002 | Residual |
+| NO2 | 6 | -0,10 | -0,002 | Residual |
+| Velocidade do vento | 1 | -0,01 | -0,001 | Residual |
+
+```text
+Contributo: elevado se o AICc baixa mais de 10 pontos, reduzido entre 2 e 10, residual até 2
+```
+
+#### Tabela 85
+
+|  | Valor ou estatística do teste | Valor-p |
+| --- | ---: | ---: |
+| Média dos resíduos | -0,0006 |  |
+| Desvio padrão dos resíduos | 0,187 |  |
+| Teste de Ljung-Box (14 lags) | 6,9 | 0,643 |
+| Teste de Ljung-Box (28 lags) | 17,3 | 0,796 |
+| Teste de Jarque-Bera | 157,4 | < 0,001 |
+
+#### Tabela 86
+
+| Desvio padrão dos resíduos | Segunda a sexta | Sábado e domingo | Todos os dias |
+| --- | ---: | ---: | ---: |
+| 2009 | 0,196 | 0,216 | 0,201 |
+| 2010 | 0,178 | 0,224 | 0,192 |
+| 2011 | 0,147 | 0,218 | 0,170 |
+| 2012 | 0,166 | 0,228 | 0,186 |
+| 2013 | 0,183 | 0,188 | 0,187 |
+| 2014 | 0,207 | 0,210 | 0,209 |
+| 2015 | 0,155 | 0,213 | 0,177 |
+| 2016 | 0,171 | 0,182 | 0,174 |
+| Todos os anos | 0,177 | 0,211 | 0,187 |
+
+#### Tabela 87
+
+```text
+Vésperas de Natal e de Ano Novo em dia útil: 12 dias, em 12 o modelo calcula a mais, erro médio de 15,5 admissões
+```
+
+#### Tabela 88
+
+| date | dia | observado | previsto | erro | IC inf. (bootstrap) | IC sup. (bootstrap) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 22/12 | qui | 53 | 53.5 | -0.5 | 35.4 | 74.0 |
+| 23/12 | sex | 45 | 52.0 | -7.0 | 33.8 | 72.6 |
+| 24/12 | sáb | 29 | 22.8 | 6.2 | 15.1 | 31.7 |
+| 25/12 | dom | 32 | 24.4 | 7.6 | 16.0 | 34.0 |
+| 26/12 | seg | 38 | 57.5 | -19.5 | 37.3 | 80.6 |
+| 27/12 | ter | 57 | 56.4 | 0.6 | 36.6 | 79.0 |
+| 28/12 | qua | 55 | 55.6 | -0.6 | 36.0 | 77.8 |
+| 29/12 | qui | 50 | 52.1 | -2.1 | 33.5 | 74.3 |
+| 30/12 | sex | 53 | 53.3 | -0.3 | 34.4 | 76.3 |
+| 31/12 | sáb | 39 | 23.8 | 15.2 | 15.1 | 34.0 |
+
+```text
+Intervalo a 95% normal: 8/10 observações dentro | amplitude média = 34.5
+Intervalo a 95% bootstrap: 9/10 observações dentro | amplitude média = 34.1
+```
+
+#### Tabela 89
+
+|  | ME | RMSE | MAE | MAPE |
+| --- | ---: | ---: | ---: | ---: |
+| SARIMA (escala original) (Q11) | 1.319 | 6.895 | 5.355 | 13.080 |
+| Holt-Winters aditivo (Q10) | 0.796 | 7.293 | 5.519 | 13.120 |
+| SARIMA (ln) (Q11) | 1.255 | 8.479 | 6.097 | 16.022 |
+| Regressão dinâmica (Q13) | -0.032 | 8.730 | 5.963 | 15.887 |
+| Naïve sazonal (m=7) | -0.600 | 8.933 | 7.200 | 17.262 |
+| SARIMA (ln) + feriado (Q11) | -0.205 | 8.988 | 6.293 | 16.589 |
+
+```text
+Peso dos dois maiores erros no erro quadrático: 80% | ['26/12', '31/12']
+```
+
+### TP3 · Ponto 14
+
+#### Tabela 90
+
+|  | coeficiente (statsmodels) | erro padrão | z | desvio padrão do treino | coeficiente por unidade original |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| NO2 | 0.024089 | 0.005619 | 4.286783 | 30.844080 | 0.000781 |
+| Velocidade do vento | 0.009572 | 0.004861 | 1.969112 | 1.832946 | 0.005222 |
+| Direção do vento (seno) | 0.005322 | 0.004025 | 1.322266 | 0.539391 | 0.009866 |
+| Direção do vento (cosseno) | -0.008377 | 0.003879 | -2.159485 | 0.672068 | -0.012464 |
+| Feriado | -0.605578 | 0.022645 | -26.741934 | — | -0.605578 |
+| ar.L1 | 0.986499 | 0.004095 | 240.912192 | — | — |
+| ma.L1 | -0.817556 | 0.017569 | -46.533966 | — | — |
+| ma.L2 | -0.060043 | 0.017824 | -3.368631 | — | — |
+| ar.S.L7 | 0.094098 | 0.018481 | 5.091597 | — | — |
+| ma.S.L7 | -0.942188 | 0.007114 | -132.438663 | — | — |
+| sigma2 | 0.034891 | 0.000773 | 45.158333 | — | — |
+
+### TP3 · Ponto 15
+
+#### Tabela 91
+
+| acrescenta | AICc | β | z | ΔAICc |
+| --- | ---: | ---: | ---: | ---: |
+| (nenhuma) | -510.858 | — | — | — |
+| feriado | -1391.804 | -0.693 | -40.623 | -880.946 |
+| natal_tol | -1497.742 | -0.570 | -12.567 | -105.938 |
+| vespera | -1516.897 | -0.116 | -4.357 | -19.155 |
+| agosto | -1537.081 | -0.099 | -4.949 | -20.184 |
+
+#### Tabela 92
+
+| K | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| AICc | -1537.1 | -1583.4 | -1590.4 | -1594.1 | -1599.3 | -1597.3 | -1596.9 | -1594.0 |
+
+```text
+Número de harmónicos anuais escolhido (menor AICc): 4
+```
+
+#### Tabela 93
+
+|  | ME | RMSE | MAE | MAPE |
+| --- | ---: | ---: | ---: | ---: |
+| Regressão: só calendário | -0.313 | 5.991 | 4.527 | 15.513 |
+| SARIMA (ln) + feriado | -0.255 | 6.227 | 4.711 | 16.265 |
+| Regressão dinâmica (Q13) | -0.327 | 6.573 | 4.833 | 17.038 |
+| Regressão dinâmica (Q13) ex-ante | -0.404 | 6.614 | 4.853 | 17.209 |
+| SARIMA (ln) | -0.426 | 7.089 | 5.195 | 18.669 |
+| Holt-Winters aditivo (Q10) | -0.076 | 7.109 | 5.229 | 18.788 |
+| Naïve sazonal (m=7) | -0.093 | 8.562 | 6.250 | 21.601 |
+
+#### Tabela 94
+
+RMSE por horizonte:
+
+|  | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Holt-Winters aditivo (Q10) | 7.26 | 7.79 | 4.99 | 5.48 | 7.70 | 7.79 | 7.61 | 7.80 | 8.47 | 5.15 |
+| SARIMA (ln) | 7.35 | 7.82 | 4.58 | 4.96 | 7.81 | 7.87 | 7.62 | 8.01 | 8.60 | 4.77 |
+| SARIMA (ln) + feriado | 6.54 | 6.56 | 4.48 | 4.96 | 6.98 | 6.40 | 6.78 | 7.08 | 7.08 | 4.63 |
+| Naïve sazonal (m=7) | 9.42 | 9.31 | 5.46 | 5.79 | 9.66 | 9.28 | 9.46 | 9.52 | 10.07 | 5.78 |
+| Regressão dinâmica (Q13) | 6.89 | 7.07 | 4.42 | 4.95 | 7.22 | 7.27 | 7.07 | 7.45 | 7.70 | 4.55 |
+| Regressão dinâmica (Q13) ex-ante | 6.91 | 7.13 | 4.48 | 4.93 | 7.29 | 7.31 | 7.07 | 7.48 | 7.78 | 4.62 |
+| Regressão: só calendário | 6.39 | 6.41 | 4.24 | 4.72 | 6.61 | 6.36 | 6.63 | 6.77 | 6.70 | 4.25 |
+
+```text
+Regressão dinâmica (Q13) vs SARIMA (ln) + feriado: melhor em 47.7% das origens | diferença média do RMSE por origem = -0.274 | Wilcoxon valor-p = 0.322
+Regressão dinâmica (Q13) vs Holt-Winters aditivo (Q10): melhor em 62.4% das origens | diferença média do RMSE por origem = 0.493 | Wilcoxon valor-p = 5.75e-09
+Regressão dinâmica (Q13) ex-ante vs Regressão dinâmica (Q13): melhor em 42.6% das origens | diferença média do RMSE por origem = -0.032 | Wilcoxon valor-p = 0.0337
+Regressão: só calendário vs Regressão dinâmica (Q13): melhor em 56.6% das origens | diferença média do RMSE por origem = 0.470 | Wilcoxon valor-p = 0.000161
+Regressão: só calendário vs SARIMA (ln) + feriado: melhor em 56.2% das origens | diferença média do RMSE por origem = 0.195 | Wilcoxon valor-p = 0.00559
+```
+
+#### Tabela 95
+
+Janelas com feriado em dia útil: 58 de 258. RMSE médio por origem:
+
+|  | Janelas com feriado | Janelas sem feriado |
+| --- | ---: | ---: |
+| Holt-Winters aditivo (Q10) | 8.976 | 5.951 |
+| SARIMA (ln) | 9.084 | 5.909 |
+| SARIMA (ln) + feriado | 6.104 | 5.794 |
+| Naïve sazonal (m=7) | 10.061 | 7.394 |
+| Regressão dinâmica (Q13) | 7.343 | 5.789 |
+| Regressão dinâmica (Q13) ex-ante | 7.444 | 5.801 |
+| Regressão: só calendário | 5.466 | 5.727 |
+
+#### Tabela 96
+
+RMSE na janela 22 a 31 de dezembro:
+
+|  | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | Média (6 janelas) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Holt-Winters aditivo (Q10) | 6.27 | 15.66 | 6.67 | 11.49 | 14.37 | 7.29 | 10.29 |
+| SARIMA (ln) | 5.48 | 16.06 | 6.68 | 10.58 | 15.37 | 8.48 | 10.44 |
+| SARIMA (escala original) | 5.70 | 15.53 | 6.61 | 10.97 | 13.92 | 6.90 | 9.94 |
+| SARIMA (ln) + feriado | 5.71 | 12.70 | 5.31 | 9.53 | 13.56 | 8.99 | 9.30 |
+| Naïve sazonal (m=7) | 5.59 | 16.80 | 8.94 | 19.00 | 16.47 | 8.93 | 12.62 |
+| Regressão dinâmica (Q13) | 5.56 | 15.64 | 5.39 | 10.40 | 12.70 | 8.73 | 9.74 |
+| Regressão dinâmica (Q13) ex-ante | 5.91 | 15.97 | 5.33 | 9.80 | 13.22 | 8.65 | 9.81 |
+| Regressão: só calendário | 6.84 | 5.90 | 4.97 | 7.42 | 10.19 | 9.82 | 7.53 |
+
+#### Tabela 97
+
+|  | RMSE VC | MAE VC | MAPE VC | RMSE teste | MAE teste | MAPE teste |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Regressão: só calendário | 5.991 | 4.527 | 15.513 | 9.824 | 7.688 | 19.212 |
+| SARIMA (ln) + feriado | 6.227 | 4.711 | 16.265 | 8.988 | 6.293 | 16.589 |
+| Regressão dinâmica (Q13) | 6.573 | 4.833 | 17.038 | 8.730 | 5.963 | 15.887 |
+| Regressão dinâmica (Q13) ex-ante | 6.614 | 4.853 | 17.209 | 8.647 | 6.034 | 15.927 |
+| SARIMA (ln) | 7.089 | 5.195 | 18.669 | 8.479 | 6.097 | 16.022 |
+| Holt-Winters aditivo (Q10) | 7.109 | 5.229 | 18.788 | 7.293 | 5.519 | 13.120 |
+| Naïve sazonal (m=7) | 8.562 | 6.250 | 21.601 | 8.933 | 7.200 | 17.262 |
+
+#### Tabela 98
+
+|  | estimativa | erro padrão | z | efeito exp(β) − 1 (%) |
+| --- | ---: | ---: | ---: | ---: |
+| feriado | -0.7239 | 0.0166 | -43.6340 | -51.5118 |
+| natal_tol | -0.5803 | 0.0447 | -12.9853 | -44.0294 |
+| vespera | -0.1158 | 0.0268 | -4.3196 | -10.9327 |
+| agosto | -0.0785 | 0.0209 | -3.7583 | -7.5521 |
+| sin1 | 0.0879 | 0.0180 | 4.8944 | — |
+| cos1 | 0.1693 | 0.0165 | 10.2348 | — |
+| sin2 | 0.0176 | 0.0126 | 1.3962 | — |
+| cos2 | 0.0399 | 0.0121 | 3.2863 | — |
+| sin3 | 0.0249 | 0.0098 | 2.5232 | — |
+| cos3 | -0.0175 | 0.0100 | -1.7492 | — |
+| sin4 | 0.0119 | 0.0086 | 1.3885 | — |
+| cos4 | 0.0232 | 0.0082 | 2.8149 | — |
+| ar.L1 | 0.9701 | 0.0089 | 109.2180 | — |
+| ma.L1 | -0.8318 | 0.0189 | -44.0607 | — |
+| ma.L2 | -0.0658 | 0.0178 | -3.7044 | — |
+| ar.S.L7 | 0.0543 | 0.0194 | 2.7923 | — |
+| ma.S.L7 | -0.9333 | 0.0077 | -121.7794 | — |
+
+```text
+Ciclo anual: de -19.7% a 21/08 até +29.6% a 22/01
+σ² = 0.0332 | convergiu: True
+```
+
+#### Tabela 99
+
+|  | Regressão dinâmica (Q13) | Só calendário |
+| --- | ---: | ---: |
+| σ (ln) | 0.187 | 0.183 |
+| assimetria | -0.351 | -0.192 |
+| curtose | 3.903 | 3.962 |
+| Jarque-Bera | 157.430 | 128.912 |
+| Ljung-Box (L=14) valor-p | 0.643 | 0.764 |
+
+```text
+Ljung-Box do modelo só com calendário (L = 14, 21, 28), valor-p: [0.764, 0.918, 0.841]
+```
+
+### TP3 · Conclusão
+
+#### Tabela 100
+
+Comparação de todos os modelos de previsão da árvore de conclusão. VC é a validação cruzada (258 origens) e teste são os dias 22 a 31/12/2016; RMSE e MAE em admissões, quanto menor, melhor. A negrito, o melhor de cada coluna. Primeiro os modelos com validação cruzada, pela ordem do RMSE VC; depois os outros, pela ordem do RMSE no teste.
+
+| Modelo | Ponto | RMSE VC | MAE VC | MAPE VC | RMSE teste | MAE teste | MAPE teste | Decisão |
+| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Regressão: só calendário | 15 | **5,991** | **4,527** | **15,51 %** | 9,824 | 7,688 | 19,21 % | recomendado |
+| SARIMA em ln + feriado | 11 | 6,227 | 4,711 | 16,26 % | 8,988 | 6,293 | 16,59 % | escolhido |
+| Regressão dinâmica, ex-post | 13 | 6,573 | 4,833 | 17,04 % | 8,730 | 5,963 | 15,89 % | escolhido |
+| Regressão dinâmica, ex-ante | 13 | 6,614 | 4,853 | 17,21 % | 8,647 | 6,034 | 15,93 % | variante |
+| SARIMA em ln | 11 | 7,089 | 5,195 | 18,67 % | 8,479 | 6,097 | 16,02 % | passo |
+| SARIMA na escala original | 11 | 7,108 | 5,241 | 18,80 % | **6,895** | **5,355** | **13,08 %** | posto de lado |
+| Holt-Winters aditivo | 10 | 7,109 | 5,229 | 18,79 % | 7,293 | 5,519 | 13,12 % | escolhido |
+| Naïve sazonal (m = 7) | 8 | 8,562 | 6,250 | 21,60 % | 8,933 | 7,200 | 17,26 % | escolhido |
+| Holt-Winters sem tendência (A,N,A) | 9 | — | — | — | 7,295 | 5,527 | 13,14 % | posto de lado |
+| Holt-Winters aditivo sobre ln | 9 | — | — | — | 9,013 | 6,422 | 16,67 % | posto de lado |
+| Holt-Winters multiplicativo | 9 | — | — | — | 9,085 | 6,294 | 16,46 % | posto de lado |
+| Alisamento exponencial simples | 9 | — | — | — | 9,971 | 9,071 | 20,85 % | posto de lado |
+| Média | 8 | — | — | — | 14,142 | 12,113 | 24,69 % | posto de lado |
+| Naïve | 8 | — | — | — | 22,967 | 20,900 | 54,03 % | posto de lado |
+| Deriva | 8 | — | — | — | 23,026 | 20,968 | 54,18 % | posto de lado |
+
+#### Tabela 101
+
+Passos de seleção dos pontos 11, 13 e 15, com o AICc que decidiu cada um (menor é melhor). O AICc só se compara dentro do mesmo ponto.
+
+| Ponto | O que se decidiu | Opção | Decisão | AICc | Nota |
+| :---: | --- | --- | --- | ---: | --- |
+| 11 | escala | (1,0,2)(1,1,1)₇ na escala original | posto de lado | 19347,11 |  |
+| 11 | escala | (1,0,2)(1,1,1)₇ em ln | escolhido | 19205,01 | corrigido para a escala das admissões |
+| 11 | ordens | a melhor das outras 35: (2,0,1)(1,1,1)₇ em ln | posto de lado | 19205,80 |  |
+| 13 | variáveis repetidas | temperatura mínima, máxima e PM2.5 | saem | — | r = 0,962; 0,970; 0,866 |
+| 13 | erros | regressão linear | posto de lado | — | R² = 0,228 |
+| 13 | erros | regressão com erros SARIMA | escolhido | 19137,99 |  |
+| 13 | dias anteriores | só o próprio dia | escolhido | 19137,99 |  |
+| 13 | dias anteriores | 1 dia para trás | posto de lado | 19148,65 | ΔAICc = +10,66 |
+| 13 | dias anteriores | 2 dias para trás | posto de lado | 19157,86 | ΔAICc = +19,87 |
+| 13 | dias anteriores | 3 dias para trás | posto de lado | 19167,65 | ΔAICc = +29,67 |
+| 13 | variáveis | com temperatura média, pressão e PM10 | posto de lado | 19137,99 |  |
+| 13 | variáveis | NO2, humidade e vento | escolhido | 19134,12 |  |
+| 13 | ordem dos erros | (2,0,1)(1,1,1)₇ | posto de lado | 19134,94 |  |
+| 13 | ordem dos erros | (1,0,2)(1,1,1)₇ | escolhido | 19134,12 |  |
+| 13 | feriados | sem coluna de feriados | posto de lado | 19134,12 |  |
+| 13 | feriados | todos os feriados | posto de lado | 18858,29 |  |
+| 13 | feriados | os 50 feriados em dias úteis não corrigidos | escolhido | 18647,03 |  |
+| 13 | humidade | com humidade | posto de lado | 18647,03 |  |
+| 13 | humidade | sem humidade | escolhido | 18646,19 |  |
+| 13 | um lag a mais | cada variável, um lag de cada vez | posto de lado | — | o maior ganho: ΔAICc = −3,86 (Temperatura média, lag 7) |
+| 15 | calendário | sem variáveis de calendário | ponto de partida | −510,86 |  |
+| 15 | calendário | + feriados | entra | −1391,80 | ΔAICc = −880,95 |
+| 15 | calendário | + 24 e 31 de dezembro | entra | −1497,74 | ΔAICc = −105,94 |
+| 15 | calendário | + vésperas | entra | −1516,90 | ΔAICc = −19,15 |
+| 15 | calendário | + agosto | entra | −1537,08 | ΔAICc = −20,18 |
+| 15 | ciclo anual | + ciclo anual com K = 4 (testado de 0 a 7) | entra | −1599,28 | ΔAICc = −62,20 |
+
 ## Admissões por dia da semana e por mês
 
-Valores das figuras `03_dia_semana` e `03_mes`. Média global: 34,6.
+Valores das figuras `dia_semana` e `mes`. Média global: 34,6.
 
 | Dia | Média | Mediana | Desvio padrão | Mín | Máx |
 | --- | ---: | ---: | ---: | ---: | ---: |

@@ -161,12 +161,78 @@ Sem demonstrações neste ponto; ver as contas em [`calculos.md`](calculos.md#po
 
 ### Ponto 13. Modelo de regressão dinâmica
 
-_Por resolver._
+**Diferenciar os erros é diferenciar a variável alvo e as explicativas** (Pasta 11, slide 25)
+
+Fórmula [F18](formulas.md#f18-regressão-dinâmica-regressão-com-erros-sarima). Com $\eta_t = \ln Y_t - \beta' Z_t$ e $D=1$:
+
+```math
+\phi(B)\,\Phi(B^7)\,\nabla_7 \eta_t = \theta(B)\,\Theta(B^7)\,\varepsilon_t
+```
+
+Como $\nabla_7$ é linear, $\nabla_7\eta_t = \nabla_7 \ln Y_t - \beta'\,\nabla_7 Z_t$. O modelo é, portanto, uma regressão de $\nabla_7 \ln Y_t$ sobre $\nabla_7 Z_t$ com erros ARMA estacionários. $\blacksquare$
+
+**As binárias de dia da semana desaparecem com a diferença sazonal**
+
+Seja $D_t = 1$ se o dia $t$ é uma segunda-feira (e $0$ caso contrário). O dia $t-7$ calha no mesmo dia da semana, logo $D_t = D_{t-7}$ e
+
+```math
+\nabla_7 D_t = D_t - D_{t-7} = 0 \quad \text{para todo o } t
+```
+
+O coeficiente de $D_t$ multiplica uma coluna de zeros e não é identificável. O padrão semanal fica a cargo da parte sazonal dos erros. $\blacksquare$
+
+**Dividir uma variável pelo desvio padrão só muda a unidade do coeficiente**
+
+Com $Z_{j,t} = X_{j,t}/s_j$,
+
+```math
+\beta_j Z_{j,t} = \frac{\beta_j}{s_j}\,X_{j,t}
+```
+
+Os valores ajustados, os erros e a verosimilhança são os mesmos. O coeficiente por unidade original é $\beta_j/s_j$. $\blacksquare$
+
+**Variância da previsão a $h$ dias**
+
+Escrevendo os erros do modelo como $\eta_t = \psi(B)\,\varepsilon_t$, com $\psi_0 = 1$ e
+
+```math
+\phi(B)\,\Phi(B^7)\,\nabla_7\,\psi(B) = \theta(B)\,\Theta(B^7)
+```
+
+o erro da previsão feita em $T$ reúne os choques que ainda não aconteceram:
+
+```math
+\eta_{T+h} - \hat\eta_{T+h\mid T} = \sum_{j=0}^{h-1}\psi_j\,\varepsilon_{T+h-j}
+```
+
+Como os $\varepsilon_t$ são independentes e têm variância $\sigma^2$, a variância é $\sigma_h^2 = \sigma^2\sum_{j=0}^{h-1}\psi_j^2$. Numa previsão *ex-post* as variáveis explicativas são conhecidas e não acrescentam variância; a incerteza dos coeficientes não é contada. O *bootstrap* usa a mesma soma, com resíduos sorteados no lugar de $\varepsilon$. $\blacksquare$
 
 ### Ponto 14. Equação do modelo
 
-_Por resolver._
+**Leitura de um coeficiente num modelo em logaritmo**
+
+Fórmula [F20](formulas.md#f20-efeito-percentual-de-uma-variável). Se só $X_j$ muda em uma unidade, com o mesmo $\eta_t$:
+
+```math
+\ln Y_t(x+1) - \ln Y_t(x) = \beta_j \;\Longrightarrow\; \frac{Y_t(x+1)}{Y_t(x)} = e^{\beta_j} \qquad \blacksquare
+```
+
+A variação percentual é $100\,(e^{\beta_j}-1)$.
+
+**Os produtos dos operadores**
+
+Fórmula [F21](formulas.md#f21-modelo-de-regressão-dinâmica-selecionado). Multiplicando os fatores:
+
+```math
+(1-\varphi_1 B)(1-\Phi_1 B^7)(1-B^7) = 1 - \varphi_1 B - (1+\Phi_1)B^7 + \varphi_1(1+\Phi_1)B^8 + \Phi_1 B^{14} - \varphi_1\Phi_1 B^{15}
+```
+
+```math
+(1-\theta_1 B-\theta_2 B^2)(1-\Theta_1 B^7) = 1 - \theta_1 B - \theta_2 B^2 - \Theta_1 B^7 + \theta_1\Theta_1 B^8 + \theta_2\Theta_1 B^9
+```
+
+Passando para o segundo membro tudo menos $\eta_t$ obtém-se a forma recursiva do [ponto 14 do relatório](../README.md#14-apresente-a-equação-do-modelo-selecionado-em-13). $\blacksquare$
 
 ### Ponto 15. Modelo recomendado
 
-_Por resolver._
+Sem demonstrações neste ponto; ver as contas em [`calculos.md`](calculos.md#ponto-15-modelo-recomendado).

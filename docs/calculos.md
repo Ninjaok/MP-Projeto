@@ -234,25 +234,129 @@ As origens vão de 04/01/2012 a 07/12/2016 em passos de 7 dias: 258 origens, cad
 | Método | RMSE | Redução face ao Holt-Winters |
 | --- | ---: | ---: |
 | Holt-Winters aditivo | 7,109 | |
-| SARIMA em ln | 7,079 | 0,4% |
-| SARIMA em ln com feriado | 6,220 | 12,5% |
+| SARIMA em ln | 7,089 | 0,3% |
+| SARIMA em ln com feriado | 6,227 | 12,4% |
 
 ```math
-\frac{7{,}109 - 6{,}220}{7{,}109} = 12{,}5\%
+\frac{7{,}109 - 6{,}227}{7{,}109} = 12{,}4\%
 ```
 
-O teste de Wilcoxon emparelhado não distingue os dois primeiros (valor-p 0,383) e distingue o modelo com feriado (valor-p 7 × 10⁻¹²). As origens partilham dados de treino e as janelas sobrepõem-se, por isso estes valores-p são aproximados.
+O teste de Wilcoxon emparelhado não distingue os dois primeiros (valor-p 0,562) e distingue o modelo com feriado (valor-p 1 × 10⁻¹¹). As origens partilham dados de treino e as janelas sobrepõem-se, por isso estes valores-p são aproximados.
 
 ## 5ª Parte - Previsão utilizando modelos de regressão dinâmica
 
 ### Ponto 13. Modelo de regressão dinâmica
 
-_Por resolver._
+Fórmula [F18](formulas.md#f18-regressão-dinâmica-regressão-com-erros-sarima).
+
+**Seleção por AICc** (na escala das admissões, só com o treino; quanto menor, melhor)
+
+| Passo | AICc | Variação |
+| --- | ---: | ---: |
+| Só o SARIMA(1,0,2)(1,1,1)₇ em ln(Yt) | 19177,33 | |
+| + as 8 variáveis do próprio dia | 19137,99 | −39,34 |
+| − pressão à superfície | 19136,04 | −1,95 |
+| − temperatura média | 19134,29 | −1,75 |
+| − PM10 | 19134,12 | −0,17 |
+| + feriados em dia útil não corrigidos | 18647,03 | −487,09 |
+| − humidade relativa | 18646,19 | −0,84 |
+
+Ficam o NO2, a velocidade e a direção do vento (seno e cosseno) e a coluna dos feriados.
+
+**Efeitos em percentagem** (fórmula [F20](formulas.md#f20-efeito-percentual-de-uma-variável)). As variáveis entram divididas pelo desvio padrão do treino, por isso o coeficiente por unidade original é $\beta/s$: $0{,}024089/30{,}844080 = 0{,}000781$ para o NO2 e $0{,}009572/1{,}832946 = 0{,}005222$ para a velocidade do vento.
+
+```math
+\begin{aligned}
+\text{feriado: } & 100\,(e^{-0{,}605578}-1) = -45{,}4\% \\
+\text{+10 µg/m³ de NO2: } & 100\,(e^{10 \times 0{,}000781}-1) = +0{,}78\% \\
+\text{+1 m/s de vento: } & 100\,(e^{0{,}005222}-1) = +0{,}52\%
+\end{aligned}
+```
+
+**Diagnóstico dos resíduos**
+
+Fórmula [F12](formulas.md#f12-testes-de-ljung-box-e-jarque-bera).
+
+| Modelo | σ (ln) | Ljung-Box (L = 14), valor-p | Jarque-Bera |
+| --- | ---: | ---: | ---: |
+| SARIMA (Q11) | 0,206 | 0,464 | 705 |
+| SARIMA com feriado (Q11) | 0,190 | 0,819 | 180 |
+| Regressão dinâmica (Q13) | 0,187 | 0,643 | 157 |
+
+**Erro no teste**
+
+Os erros de 26/12 e 31/12 são $38 - 57{,}5 = -19{,}5$ e $39 - 23{,}8 = 15{,}2$. Com RMSE de 8,73 em 10 dias:
+
+```math
+\frac{19{,}5^2 + 15{,}2^2}{10 \times 8{,}73^2} = 80\%
+```
 
 ### Ponto 14. Equação do modelo
 
-_Por resolver._
+Fórmula [F21](formulas.md#f21-modelo-de-regressão-dinâmica-selecionado).
+
+**Os erros na forma recursiva**
+
+Com $\eta_t = \ln Y_t - \sum_j \beta_j Z_{j,t} - \beta_F F_t$ e desenvolvendo os produtos:
+
+```math
+\begin{aligned}
+\eta_t ={}& \varphi\eta_{t-1} + (1+\Phi)\eta_{t-7} - \varphi(1+\Phi)\eta_{t-8} - \Phi\eta_{t-14} + \varphi\Phi\eta_{t-15}\\
+&+ \varepsilon_t - \theta_1\varepsilon_{t-1} - \theta_2\varepsilon_{t-2} - \Theta\varepsilon_{t-7} + \theta_1\Theta\varepsilon_{t-8} + \theta_2\Theta\varepsilon_{t-9}
+\end{aligned}
+```
+
+Com os valores estimados ($\varphi = 0{,}986$, $\Phi = 0{,}094$, $\theta_1 = 0{,}818$, $\theta_2 = 0{,}060$, $\Theta = 0{,}942$):
+
+```math
+\begin{aligned}
+\eta_t ={}& 0{,}986\eta_{t-1} + 1{,}094\eta_{t-7} - 1{,}079\eta_{t-8} - 0{,}094\eta_{t-14} + 0{,}093\eta_{t-15}\\
+&+ \varepsilon_t - 0{,}818\varepsilon_{t-1} - 0{,}060\varepsilon_{t-2} - 0{,}942\varepsilon_{t-7} + 0{,}770\varepsilon_{t-8} + 0{,}057\varepsilon_{t-9}
+\end{aligned}
+```
+
+**Previsão**
+
+$\hat Y_{T+h} = e^{\widehat{\ln Y}_{T+h} + \hat\sigma_h^2/2}$. Com $\hat\sigma_h$ entre 0,187 (h = 1) e 0,202 (h = 10), a correção sobe as previsões entre 1,8% e 2,1%.
 
 ### Ponto 15. Modelo recomendado
 
-_Por resolver._
+Fórmulas [F22](formulas.md#f22-previsão-ex-ante-das-variáveis-climatologia) e [F23](formulas.md#f23-modelo-só-com-o-calendário).
+
+**Modelo só com o calendário: variáveis por AICc** (em ln(Yt), sem o jacobiano: estes valores só servem para comparar entre si)
+
+| Passo | AICc | Variação |
+| --- | ---: | ---: |
+| SARIMA(1,0,2)(1,1,1)₇ sem variáveis | −510,9 | |
+| + feriado em dia útil | −1391,8 | −880,9 |
+| + 24 e 31 de dezembro | −1497,7 | −105,9 |
+| + véspera de feriado | −1516,9 | −19,2 |
+| + agosto | −1537,1 | −20,2 |
+| + ciclo anual ($K=4$) | −1599,3 | −62,2 |
+
+**Validação cruzada** (258 origens, 10 dias)
+
+| Método | RMSE | Face ao SARIMA com feriado |
+| --- | ---: | ---: |
+| Regressão só calendário | 5,991 | −3,8% |
+| SARIMA em ln com feriado | 6,227 | |
+| Regressão dinâmica do ponto 13 (*ex-post*) | 6,573 | +5,6% |
+| Regressão dinâmica do ponto 13 (*ex-ante*) | 6,614 | +6,2% |
+| SARIMA em ln | 7,089 | +13,8% |
+| Holt-Winters aditivo | 7,109 | +14,2% |
+| Naïve sazonal | 8,562 | +37,5% |
+
+```math
+\frac{6{,}227 - 5{,}991}{6{,}227} = 3{,}8\%
+```
+
+**Efeitos no modelo recomendado**
+
+```math
+\begin{aligned}
+\text{feriado: } & 100\,(e^{-0{,}724}-1) = -51{,}5\% \\
+\text{24 e 31/12: } & 100\,(e^{-0{,}580}-1) = -44{,}0\% \\
+\text{véspera: } & 100\,(e^{-0{,}1158}-1) = -10{,}9\% \\
+\text{agosto: } & 100\,(e^{-0{,}079}-1) = -7{,}6\%
+\end{aligned}
+```

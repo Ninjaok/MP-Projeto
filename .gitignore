@@ -4,11 +4,15 @@
 # Editores
 .vscode/
 .idea/
+anotacoes.md
 
 # Segredos
 .env
 .env.*
 !.env.example
+
+# Python
+__pycache__/
 
 # Logs
 *.log

@@ -209,12 +209,64 @@ Este ponto usa as métricas de erro (ponto 8).
 
 ### Ponto 13. Modelo de regressão dinâmica
 
-_Por resolver._
+#### F18. Regressão dinâmica (regressão com erros SARIMA)
+
+```math
+\ln Y_t = \sum_{j=1}^{m}\beta_j X_{j,t} + \eta_t, \qquad \eta_t \sim \text{SARIMA}(p,d,q)(P,D,Q)_7
+```
+
+$X_{j,t}$: variáveis explicativas no dia $t$; $\eta_t$: erros autocorrelacionados. Com $D=1$, a diferença sazonal $\nabla_7$ aplica-se a $\ln Y_t$ e a todos os $X_{j,t}$. No modelo estimado, cada variável contínua é dividida pelo seu desvio padrão no treino, o que só muda a unidade do coeficiente.
+
+As equações de cada passo até ao modelo final estão no [ponto 13 do relatório](../README.md#13-utilizando-um-modelo-de-regressão-dinâmica-obtenha-um-modelo-para-prever-ex-post-o-número-de-admissões-utilize-como-possíveis-variáveis-explicativas-as-restantes-variáveis-da-base-de-dados).
+
+#### F19. Harmónicos de Fourier (ciclo anual)
+
+```math
+H_t = \sum_{k=1}^{K}\left[a_k \sin\left(\frac{2\pi k\, d_t}{365{,}25}\right) + b_k\cos\left(\frac{2\pi k\, d_t}{365{,}25}\right)\right]
+```
+
+$d_t$: dias decorridos desde 01/01/2009; $K$: número de harmónicos, escolhido pelo AICc. Usados no modelo só com o calendário ([F23](#f23-modelo-só-com-o-calendário)).
+
+#### F20. Efeito percentual de uma variável
+
+```math
+\text{efeito}_j = 100\,(e^{\beta_j}-1)\ \%
+```
+
+Variação das admissões por cada unidade de $X_j$, com o resto igual. Se a variável entrou dividida pelo desvio padrão $s_j$, o coeficiente por unidade original é $\beta_j/s_j$.
 
 ### Ponto 14. Equação do modelo
 
-_Por resolver._
+#### F21. Modelo de regressão dinâmica selecionado
+
+```math
+\ln Y_t = \beta_1 \frac{N_t}{s_N} + \beta_2 \frac{V_t}{s_V} + \beta_3 \frac{\sin g_t}{s_S} + \beta_4 \frac{\cos g_t}{s_C} + \beta_5 F_t + \eta_t
+```
+
+```math
+(1-\varphi_1 B)(1-\Phi_1 B^7)(1-B^7)\,\eta_t = (1-\theta_1 B-\theta_2 B^2)(1-\Theta_1 B^7)\,\varepsilon_t
+```
+
+$N_t$: NO2 (µg/m³); $V_t$: velocidade média do vento (m/s); $g_t$: direção média do vento (graus); $F_t$: feriado em dia útil não corrigido no ponto 7. Os sinais MA seguem o Formulário, contrários aos do `statsmodels` usados em [F14](#f14-modelo-sarima102111₇). Os valores estimados estão no [ponto 14 do relatório](../README.md#14-apresente-a-equação-do-modelo-selecionado-em-13).
 
 ### Ponto 15. Modelo recomendado
 
-_Por resolver._
+#### F22. Previsão ex-ante das variáveis (climatologia)
+
+```math
+\hat X_{T+h} = \text{média}\,\{X_s : s \le T,\ \text{dist}(\text{dia do ano}_s,\ \text{dia do ano}_{T+h}) \le 7\}
+```
+
+A média dos valores passados em dias a $\pm 7$ dias do mesmo dia do ano. Aplica-se ao NO2 e ao vento (velocidade, seno e cosseno da direção).
+
+#### F23. Modelo só com o calendário
+
+```math
+\ln Y_t = \beta_1 F_t + \beta_2 D_t + \beta_3 E_t + \beta_4 A_t + H_t + \eta_t
+```
+
+```math
+(1-\varphi_1 B)(1-\Phi_1 B^7)(1-B^7)\,\eta_t = (1-\theta_1 B-\theta_2 B^2)(1-\Theta_1 B^7)\,\varepsilon_t
+```
+
+$F_t$: feriado em dia útil (nacional, 13 de junho ou tolerância de Carnaval); $D_t$: 24 ou 31 de dezembro em dia útil; $E_t$: véspera de feriado; $A_t$: dia útil de agosto; $H_t$: [F19](#f19-harmónicos-de-fourier-ciclo-anual). Os valores estimados estão no [ponto 15 do relatório](../README.md#15-como-conclusão-deste-trabalho-apresente-fundamentadamente-o-modelo-que-recomenda-seja-utilizado-para-prever-o-número-de-admissões-para-10-dias-pode-ainda-apresentar-ideias-ou-sugestões-para-melhorar-as-previsões-obtidas).
