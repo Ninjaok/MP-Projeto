@@ -5,6 +5,7 @@ Precisa de `pip install nbconvert pymupdf` e do Google Chrome (usado sem janela 
 
 O relatório não mostra o código, que fica no notebook: só o texto e os resultados.
 - As células com as etiquetas "capa" e "indice" ficam cada uma na sua página; a capa não leva número.
+- Cada título "##" (as entradas a negrito do índice) começa numa página nova.
 - O índice leva a página de cada entrada: o PDF é feito, lê-se onde ficou cada título e volta a ser feito.
 - Na 2ª Parte, onde o notebook junta vários gráficos numa figura, entram os de figures/parte2, um por série.
 - Com a etiqueta "sem-saida" não aparece o que a célula escreve (versões das bibliotecas, df.info()).
@@ -74,6 +75,8 @@ pre, .highlight pre, .jp-RenderedText pre { white-space: pre-wrap !important; wo
   .celltag_pagina-deitada { page: deitada; break-before: page; break-after: page; }
   .celltag_pagina-deitada img { max-height: 184mm !important; width: auto !important; margin: 0 auto !important; }
   .celltag_capa, .celltag_indice { break-after: page; }
+  /* cada entrada a negrito do índice (os títulos ##) começa numa página nova */
+  .jp-RenderedMarkdown:not(.celltag_capa):not(.celltag_indice) h2 { break-before: page; }
   img, table, tr, .MathJax_Display, .MJXc-display { break-inside: avoid; } }
 /* comandos escritos no texto ("Como Executar o Projeto") dentro de um quadro */
 .jp-RenderedMarkdown pre { border: 1px solid #c4cad3 !important; border-radius: 6px; background: #f6f8fa !important;

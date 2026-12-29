@@ -7824,6 +7824,8 @@ pre, .highlight pre, .jp-RenderedText pre { white-space: pre-wrap !important; wo
   .celltag_pagina-deitada { page: deitada; break-before: page; break-after: page; }
   .celltag_pagina-deitada img { max-height: 184mm !important; width: auto !important; margin: 0 auto !important; }
   .celltag_capa, .celltag_indice { break-after: page; }
+  /* cada entrada a negrito do índice (os títulos ##) começa numa página nova */
+  .jp-RenderedMarkdown:not(.celltag_capa):not(.celltag_indice) h2 { break-before: page; }
   img, table, tr, .MathJax_Display, .MJXc-display { break-inside: avoid; } }
 /* comandos escritos no texto ("Como Executar o Projeto") dentro de um quadro */
 .jp-RenderedMarkdown pre { border: 1px solid #c4cad3 !important; border-radius: 6px; background: #f6f8fa !important;
@@ -7894,39 +7896,39 @@ pre, .highlight pre, .jp-RenderedText pre { white-space: pre-wrap !important; wo
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput celltag_indice" data-mime-type="text/markdown">
 <h2 id="%C3%8Dndice">Índice<a class="anchor-link" href="#%C3%8Dndice">¶</a></h2><ul>
 <li><span class="entrada"><a href="#como-executar">Como Executar o Projeto</a><span class="guia"></span><span class="pagina">3</span></span></li>
-<li><span class="entrada"><a href="#parte1">1ª Parte - Pré-processamento dos dados</a><span class="guia"></span><span class="pagina">3</span></span><ul>
-<li><span class="entrada"><a href="#ponto1">1. Caso seja necessário efetue transformações/correções nos dados iniciais.</a><span class="guia"></span><span class="pagina">3</span></span></li>
+<li><span class="entrada"><a href="#parte1">1ª Parte - Pré-processamento dos dados</a><span class="guia"></span><span class="pagina">4</span></span><ul>
+<li><span class="entrada"><a href="#ponto1">1. Caso seja necessário efetue transformações/correções nos dados iniciais.</a><span class="guia"></span><span class="pagina">4</span></span></li>
 <li><span class="entrada"><a href="#ponto2">2. Verifique se existem dados omissos e, em caso afirmativo,…</a><span class="guia"></span><span class="pagina">6</span></span></li>
 </ul>
 </li>
-<li><span class="entrada"><a href="#parte2">2ª Parte - Análise e caracterização da série alvo</a><span class="guia"></span><span class="pagina">7</span></span><ul>
-<li><span class="entrada"><a href="#ponto3-1">3.1. Efetue uma análise descritiva dos dados, comentado todos os…</a><span class="guia"></span><span class="pagina">7</span></span></li>
-<li><span class="entrada"><a href="#ponto3-2">3.2. Indique e caracterize a presença de outliers nos dados.</a><span class="guia"></span><span class="pagina">16</span></span></li>
-<li><span class="entrada"><a href="#ponto4">4. Obtenha o cronograma e o correlograma da série e…</a><span class="guia"></span><span class="pagina">18</span></span></li>
-<li><span class="entrada"><a href="#ponto5">5. A série é estacionária? Justifique.</a><span class="guia"></span><span class="pagina">22</span></span></li>
-<li><span class="entrada"><a href="#ponto6">6. Apresente os resultados dos métodos de decomposição clássica e…</a><span class="guia"></span><span class="pagina">22</span></span></li>
-<li><span class="entrada"><a href="#ponto7">7. A partir dos resultados obtidos em 6., reavalie a…</a><span class="guia"></span><span class="pagina">29</span></span></li>
+<li><span class="entrada"><a href="#parte2">2ª Parte - Análise e caracterização da série alvo</a><span class="guia"></span><span class="pagina">8</span></span><ul>
+<li><span class="entrada"><a href="#ponto3-1">3.1. Efetue uma análise descritiva dos dados, comentado todos os…</a><span class="guia"></span><span class="pagina">8</span></span></li>
+<li><span class="entrada"><a href="#ponto3-2">3.2. Indique e caracterize a presença de outliers nos dados.</a><span class="guia"></span><span class="pagina">17</span></span></li>
+<li><span class="entrada"><a href="#ponto4">4. Obtenha o cronograma e o correlograma da série e…</a><span class="guia"></span><span class="pagina">19</span></span></li>
+<li><span class="entrada"><a href="#ponto5">5. A série é estacionária? Justifique.</a><span class="guia"></span><span class="pagina">23</span></span></li>
+<li><span class="entrada"><a href="#ponto6">6. Apresente os resultados dos métodos de decomposição clássica e…</a><span class="guia"></span><span class="pagina">23</span></span></li>
+<li><span class="entrada"><a href="#ponto7">7. A partir dos resultados obtidos em 6., reavalie a…</a><span class="guia"></span><span class="pagina">30</span></span></li>
 </ul>
 </li>
-<li><span class="entrada"><a href="#parte3">3ª Parte - Previsão do número de admissões</a><span class="guia"></span><span class="pagina">34</span></span><ul>
-<li><span class="entrada"><a href="#ponto8">8. Utilize um (ou mais) método(s) simples de previsão que…</a><span class="guia"></span><span class="pagina">35</span></span></li>
-<li><span class="entrada"><a href="#ponto9">9. Utilize um (ou mais) método(s) de alisamento exponencial que…</a><span class="guia"></span><span class="pagina">38</span></span></li>
-<li><span class="entrada"><a href="#ponto10">10. Dos métodos considerados em 8. e 9., selecione aquele…</a><span class="guia"></span><span class="pagina">40</span></span></li>
+<li><span class="entrada"><a href="#parte3">3ª Parte - Previsão do número de admissões</a><span class="guia"></span><span class="pagina">36</span></span><ul>
+<li><span class="entrada"><a href="#ponto8">8. Utilize um (ou mais) método(s) simples de previsão que…</a><span class="guia"></span><span class="pagina">37</span></span></li>
+<li><span class="entrada"><a href="#ponto9">9. Utilize um (ou mais) método(s) de alisamento exponencial que…</a><span class="guia"></span><span class="pagina">40</span></span></li>
+<li><span class="entrada"><a href="#ponto10">10. Dos métodos considerados em 8. e 9., selecione aquele…</a><span class="guia"></span><span class="pagina">42</span></span></li>
 </ul>
 </li>
-<li><span class="entrada"><a href="#parte4">4ª Parte - Previsão do número de admissões utilizando modelos ARIMA ou SARIMA</a><span class="guia"></span><span class="pagina">44</span></span><ul>
-<li><span class="entrada"><a href="#ponto11">11. Utilize um modelo ARIMA ou SARIMA para obter previsões…</a><span class="guia"></span><span class="pagina">44</span></span></li>
-<li><span class="entrada"><a href="#ponto12">12. Utilizando validação cruzada compare os métodos de previsão selecionado…</a><span class="guia"></span><span class="pagina">56</span></span></li>
+<li><span class="entrada"><a href="#parte4">4ª Parte - Previsão do número de admissões utilizando modelos ARIMA ou SARIMA</a><span class="guia"></span><span class="pagina">47</span></span><ul>
+<li><span class="entrada"><a href="#ponto11">11. Utilize um modelo ARIMA ou SARIMA para obter previsões…</a><span class="guia"></span><span class="pagina">47</span></span></li>
+<li><span class="entrada"><a href="#ponto12">12. Utilizando validação cruzada compare os métodos de previsão selecionado…</a><span class="guia"></span><span class="pagina">59</span></span></li>
 </ul>
 </li>
-<li><span class="entrada"><a href="#parte5">5ª Parte - Previsão utilizando modelos de regressão dinâmica</a><span class="guia"></span><span class="pagina">60</span></span><ul>
-<li><span class="entrada"><a href="#ponto13">13. Utilizando um modelo de regressão dinâmica obtenha um modelo…</a><span class="guia"></span><span class="pagina">61</span></span></li>
-<li><span class="entrada"><a href="#ponto14">14. Apresente a equação do modelo selecionado em 13.</a><span class="guia"></span><span class="pagina">93</span></span></li>
-<li><span class="entrada"><a href="#ponto15">15. Como conclusão deste trabalho, apresente, fundamentadamente, o modelo que…</a><span class="guia"></span><span class="pagina">95</span></span></li>
+<li><span class="entrada"><a href="#parte5">5ª Parte - Previsão utilizando modelos de regressão dinâmica</a><span class="guia"></span><span class="pagina">64</span></span><ul>
+<li><span class="entrada"><a href="#ponto13">13. Utilizando um modelo de regressão dinâmica obtenha um modelo…</a><span class="guia"></span><span class="pagina">64</span></span></li>
+<li><span class="entrada"><a href="#ponto14">14. Apresente a equação do modelo selecionado em 13.</a><span class="guia"></span><span class="pagina">96</span></span></li>
+<li><span class="entrada"><a href="#ponto15">15. Como conclusão deste trabalho, apresente, fundamentadamente, o modelo que…</a><span class="guia"></span><span class="pagina">98</span></span></li>
 </ul>
 </li>
-<li><span class="entrada"><a href="#conclusao">Conclusão</a><span class="guia"></span><span class="pagina">101</span></span></li>
-<li><span class="entrada"><a href="#referencias">Referências</a><span class="guia"></span><span class="pagina">104</span></span></li>
+<li><span class="entrada"><a href="#conclusao">Conclusão</a><span class="guia"></span><span class="pagina">105</span></span></li>
+<li><span class="entrada"><a href="#referencias">Referências</a><span class="guia"></span><span class="pagina">107</span></span></li>
 </ul>
 </div>
 </div>
