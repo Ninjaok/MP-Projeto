@@ -75,6 +75,9 @@ pre, .highlight pre, .jp-RenderedText pre { white-space: pre-wrap !important; wo
   .celltag_pagina-deitada img { max-height: 184mm !important; width: auto !important; margin: 0 auto !important; }
   .celltag_capa, .celltag_indice { break-after: page; }
   img, table, tr, .MathJax_Display, .MJXc-display { break-inside: avoid; } }
+/* comandos escritos no texto ("Como Executar o Projeto") dentro de um quadro */
+.jp-RenderedMarkdown pre { border: 1px solid #c4cad3 !important; border-radius: 6px; background: #f6f8fa !important;
+  padding: 8px 12px !important; margin: 2mm 0 4mm !important; break-inside: avoid; }
 /* índice: título, pontos e número da página */
 .celltag_indice ul { list-style: none !important; margin: 0 !important; padding: 0 !important; }
 .celltag_indice ul ul { padding-left: 7mm !important; }
